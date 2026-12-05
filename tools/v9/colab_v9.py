@@ -1,10 +1,13 @@
 # Bilimdon Bolajon v9 — Colab (T4 GPU) ovoz generatori.
+# Avval: from google.colab import drive; drive.mount('/content/drive')  — natijalar Drive'da saqlanadi va uzilishdan keyin davom etadi.
 #   setup()       — CosyVoice + Navoiy TTS + Whisper (bir marta, ~10 daqiqa)
 #   navoiy_run()  — o'zbekcha yangi kalitlar + qoraqalpoqcha (lotin -> o'zbek imlosi), quvnoq "happy" uslub
 #   cb_run()      — Chatterbox Multilingual: ruscha va inglizcha, emotsiya kuchaytirilgan
 #   pack_all()    — mp3 (48 kbps) + base64 JSON paketlar -> ovozlar_v9.zip (yuklab olinadi)
 import os, sys, re, json, time, random, difflib, subprocess, glob, base64, zipfile
 os.chdir('/content')
+ROOT = '/content/drive/MyDrive/bilimdon_v9' if os.path.isdir('/content/drive/MyDrive') else '/content'
+os.makedirs(ROOT, exist_ok=True)
 RAW = 'https://raw.githubusercontent.com/farayov-ship-it/bilimdon-bolajon/main'
 SITE = 'https://farayov-ship-it.github.io/bilimdon-bolajon'
 sh = lambda c: subprocess.run(c, shell=True)
@@ -45,7 +48,7 @@ def score(path, text, lang):
     return difflib.SequenceMatcher(None, _clean(text), _clean(r)).ratio(), r
 
 ITEMS = lambda: json.load(open('/content/items_v9.json', encoding='utf-8'))
-REPORT = {}
+REPORT = json.load(open(f'{ROOT}/report_v9.json')) if os.path.exists(f'{ROOT}/report_v9.json') else {}
 
 def navoiy_run(langs=('uz', 'kaa')):
     import torch, soundfile as sf
@@ -72,21 +75,22 @@ def navoiy_run(langs=('uz', 'kaa')):
         a = torch.cat(ch, dim=1).squeeze(0).numpy(); sf.write(out, a, MODEL.sample_rate); return len(a) / MODEL.sample_rate
     IT = ITEMS(); t0 = time.time()
     for L in langs:
-        os.makedirs(f'out/{L}', exist_ok=True); seeds = (1986, 7, 42) if L == 'uz' else (1986, 7)
+        os.makedirs(f'{ROOT}/out/{L}', exist_ok=True); seeds = (1986, 7, 42) if L == 'uz' else (1986, 7)
         for i, (k, tx) in enumerate(IT[L]):
-            dst = f'out/{L}/{k}.wav'
+            dst = f'{ROOT}/out/{L}/{k}.wav'
             if os.path.exists(dst): continue
             sp = 1.0 if re.match(r'^(w_|n_|ab_|e_|l_|col_|sea_|job_|snd_)', k) else 1.08
             t = tx.strip(); t = t if re.search(r'[.!?:]$', t) else t + '.'
             best = None
             for sd in seeds:
-                tmp = f'out/{L}/_t.wav'; d = gen(t, tmp, sp, sd); sc, tr = score(tmp, tx, 'uz')
+                tmp = f'{ROOT}/out/{L}/_t.wav'; d = gen(t, tmp, sp, sd); sc, tr = score(tmp, tx, 'uz')
                 if d > 1.5 + len(tx) * 0.12: sc -= 0.5
                 if best is None or sc > best[0]: best = (sc, sd, tr, d); os.replace(tmp, dst)
                 if sc >= (0.75 if L == 'uz' else 0.6): break
+            if best is None: continue
             REPORT[f'{L}:{k}'] = dict(score=round(best[0], 2), seed=best[1], asr=best[2], dur=round(best[3], 2))
-            if i % 20 == 0 or best[0] < 0.4: P(f'[{L} {i+1}/{len(IT[L])}] {k} {best[0]:.2f} {best[3]:.1f}s | {tx} -> {best[2]} ({time.time()-t0:.0f}s)')
-        json.dump(REPORT, open('report_v9.json', 'w'), ensure_ascii=False, indent=0)
+            if i % 40 == 0: P(f'[{L} {i+1}/{len(IT[L])}] {k} {best[0]:.2f} {best[3]:.1f}s | {tx} -> {best[2]} ({time.time()-t0:.0f}s)')
+        json.dump(REPORT, open(f'{ROOT}/report_v9.json', 'w'), ensure_ascii=False, indent=0); pack_all(download=False)
     P('NAVOIY_OK', time.time() - t0)
 
 def _ref_from_pack(lang, keys, out):
@@ -112,33 +116,36 @@ def cb_run(langs=('ru', 'en'), exag=0.7, cfg=0.35):
     refs = {'ru': _ref_from_pack('ru', ['m_welcome', 'f_0', 'f_2', 'a_go'], 'ref_ru.wav'), 'en': None}
     IT = ITEMS(); t0 = time.time()
     for L in langs:
-        os.makedirs(f'out/{L}', exist_ok=True)
+        os.makedirs(f'{ROOT}/out/{L}', exist_ok=True)
         for i, (k, tx) in enumerate(IT[L]):
-            dst = f'out/{L}/{k}.wav'
+            dst = f'{ROOT}/out/{L}/{k}.wav'
             if os.path.exists(dst): continue
             t = tx.strip(); t = t if re.search(r'[.!?:]$', t) else t + '!'
             best = None
-            for sd in (1, 2, 3):
+            for sd in (1, 2):
                 torch.manual_seed(sd); random.seed(sd)
                 kw = dict(language_id=L, exaggeration=exag, cfg_weight=cfg, temperature=0.8)
                 if refs[L]: kw['audio_prompt_path'] = refs[L]
-                w = CB.generate(t, **kw); a = w.squeeze(0).cpu().numpy(); d = len(a) / CB.sr
-                tmp = f'out/{L}/_t.wav'; sf.write(tmp, a, CB.sr); sc, tr = score(tmp, tx, L)
+                try: w = CB.generate(t, **kw)
+                except Exception as ex: P('ERR', L, k, repr(ex)[:80]); continue
+                a = w.squeeze(0).cpu().numpy(); d = len(a) / CB.sr
+                tmp = f'{ROOT}/out/{L}/_t.wav'; sf.write(tmp, a, CB.sr); sc, tr = score(tmp, tx, L)
                 if d > 1.8 + len(tx) * 0.11: sc -= 0.5
                 if best is None or sc > best[0]: best = (sc, sd, tr, d); os.replace(tmp, dst)
-                if sc >= 0.8: break
+                if sc >= 0.6: break
+            if best is None: continue
             REPORT[f'{L}:{k}'] = dict(score=round(best[0], 2), seed=best[1], asr=best[2], dur=round(best[3], 2))
-            if i % 20 == 0 or best[0] < 0.5: P(f'[{L} {i+1}/{len(IT[L])}] {k} {best[0]:.2f} {best[3]:.1f}s | {tx} -> {best[2]} ({time.time()-t0:.0f}s)')
-        json.dump(REPORT, open('report_v9.json', 'w'), ensure_ascii=False, indent=0)
+            if i % 40 == 0: P(f'[{L} {i+1}/{len(IT[L])}] {k} {best[0]:.2f} {best[3]:.1f}s | {tx} -> {best[2]} ({time.time()-t0:.0f}s)')
+        json.dump(REPORT, open(f'{ROOT}/report_v9.json', 'w'), ensure_ascii=False, indent=0); pack_all(download=False)
     P('CB_OK', time.time() - t0)
 
 def pack_all(download=True):
     import numpy as np, soundfile as sf, lameenc
-    IT = ITEMS(); z = zipfile.ZipFile('ovozlar_v9.zip', 'w', zipfile.ZIP_DEFLATED)
+    IT = ITEMS(); z = zipfile.ZipFile(f'{ROOT}/ovozlar_v9.zip', 'w', zipfile.ZIP_DEFLATED)
     for L in ('uz', 'kaa', 'ru', 'en'):
         pack = {}
         for k, _ in IT[L]:
-            f = f'out/{L}/{k}.wav'
+            f = f'{ROOT}/out/{L}/{k}.wav'
             if not os.path.exists(f): continue
             x, sr = sf.read(f, dtype='float32')
             thr = max(1e-3, np.abs(x).max() * 0.03); idx = np.where(np.abs(x) > thr)[0]
@@ -147,6 +154,6 @@ def pack_all(download=True):
             e = lameenc.Encoder(); e.set_bit_rate(48); e.set_in_sample_rate(sr); e.set_channels(1); e.set_quality(2)
             pack[k] = base64.b64encode(e.encode((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()) + e.flush()).decode()
         if pack: z.writestr(f'{L}_v9.json', json.dumps(pack)); P(L, len(pack), 'ta klip')
-    z.write('report_v9.json'); z.close(); P('ZIP', os.path.getsize('ovozlar_v9.zip') // 1024, 'KB')
+    z.write(f'{ROOT}/report_v9.json', 'report_v9.json') if os.path.exists(f'{ROOT}/report_v9.json') else None; z.close(); P('ZIP', os.path.getsize(f'{ROOT}/ovozlar_v9.zip') // 1024, 'KB')
     if download:
-        from google.colab import files; files.download('ovozlar_v9.zip')
+        from google.colab import files; files.download(f'{ROOT}/ovozlar_v9.zip')
