@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#38bdf8">
+<meta name="description" content="Bilimdon Bolajon — 3–7 yoshli bolalar uchun ilmiy asoslangan, «Ilk qadam» dasturiga mos rivojlantiruvchi o'yinlar va ota-onalar uchun hisobotlar.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bilimdon">
+<title>Bilimdon Bolajon</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="view"><div class="sky"><div style="display:grid;place-items:center;height:100%;color:#fff;font:800 40px 'Baloo 2',sans-serif">Bilimdon Bolajon…</div></div></div>
+<canvas id="fx"></canvas>
+<script src="js/voice-data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n-content.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/coach.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/tasks2.js"></script>
+<script src="js/tasks3.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/fun.js"></script>
+<script src="js/adult.js"></script>
+<script>
+{
+ fxInit();
+ document.addEventListener("contextmenu",e=>{if(!e.target.closest(".adult"))e.preventDefault()});
+ document.addEventListener("dblclick",e=>e.preventDefault());
+ go("splash");
+ if("serviceWorker" in navigator&&location.protocol!=="file:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
