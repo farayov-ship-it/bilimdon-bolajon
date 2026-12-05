@@ -8,7 +8,7 @@ const ICON={
 };
 let SCR=null,CLEAN=[],RUN=null,SINCE=0,TICK=0;
 const onLeave=f=>CLEAN.push(f);
-function go(name,arg){try{stopCoach();HINT.fn=null}catch(e){}if(SCR&&name!==SCR&&!REDUCE&&["map","land","play","album","studio","shop"].includes(name)){const w=h(`<div class="wipe"><i></i><i></i><i></i></div>`);document.body.appendChild(w);setTimeout(()=>w.remove(),900)}hush();CLEAN.forEach(f=>{try{f()}catch(e){}});CLEAN=[];SCR=name;const v=$("view");v.className="";v.innerHTML="";SCREENS[name](v,arg);requestAnimationFrame(()=>v.className="in");window.scrollTo(0,0)}
+function go(name,arg){if(window.__upd&&(m0=>m0==="map"||m0==="profiles")(name)){window.__upd=0;location.reload();return}try{stopCoach();HINT.fn=null}catch(e){}if(SCR&&name!==SCR&&!REDUCE&&["map","land","play","album","studio","shop"].includes(name)){const w=h(`<div class="wipe"><i></i><i></i><i></i></div>`);document.body.appendChild(w);setTimeout(()=>w.remove(),900)}hush();CLEAN.forEach(f=>{try{f()}catch(e){}});CLEAN=[];SCR=name;const v=$("view");v.className="";v.innerHTML="";SCREENS[name](v,arg);requestAnimationFrame(()=>v.className="in");window.scrollTo(0,0)}
 const hills=()=>`<div class="clouds"><i></i><i></i><i></i></div><svg class="hills" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 110 Q160 30 360 100 T740 80 T1000 95 V200 H0Z" fill="#7fd65f"/><path d="M0 150 Q260 80 520 140 T1000 130 V200 H0Z" fill="#4fba45"/></svg>`;
 const starPill=k=>`<div class="pill star" id="starPill">⭐ <b>${bal(k)}</b></div>`;
 const landName=id=>vtext("l_"+id,klang());

@@ -42,7 +42,7 @@
  document.addEventListener("contextmenu",e=>{if(!e.target.closest(".adult"))e.preventDefault()});
  document.addEventListener("dblclick",e=>e.preventDefault());
  go("splash");
- if("serviceWorker" in navigator&&location.protocol!=="file:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+ if("serviceWorker" in navigator&&location.protocol!=="file:"){try{navigator.serviceWorker.register("sw.js").catch(()=>{});const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)window.__upd=1})}catch(e){}}
 }
 </script>
 </body>
