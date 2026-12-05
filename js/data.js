@@ -1,7 +1,7 @@
 /* Bilimdon Bolajon — tuzilma: sohalar, ko'nikmalar, yosh guruhlari, grafik kontent */
 const DOMAINS=[
  {id:"son",ic:"🔢",col:"#ff8a2b",col2:"#ffc46b"},{id:"nutq",ic:"🌳",col:"#2bb34a",col2:"#8fe27c"},{id:"diqqat",ic:"💎",col:"#7b5cff",col2:"#b9a6ff"},
- {id:"mantiq",ic:"⛰️",col:"#2f8cff",col2:"#8cc3ff"},{id:"hislar",ic:"🌸",col:"#ff4f81",col2:"#ffa3c0"},{id:"motor",ic:"✋",col:"#14b8a6",col2:"#7fe3d6"},{id:"ijod",ic:"🎨",col:"#e9a800",col2:"#ffd95e",free:true}];
+ {id:"mantiq",ic:"⛰️",col:"#2f8cff",col2:"#8cc3ff"},{id:"hislar",ic:"🌸",col:"#ff4f81",col2:"#ffa3c0"},{id:"motor",ic:"✋",col:"#14b8a6",col2:"#7fe3d6"},{id:"olam",ic:"🌍",col:"#0ea5e9",col2:"#7dd3fc"},{id:"ijod",ic:"🎨",col:"#e9a800",col2:"#ffd95e",free:true}];
 const DOM=Object.fromEntries(DOMAINS.map(d=>[d.id,d]));
 /* min/max — oylarda; bu oraliqdan tashqarida ko'nikma berilmaydi */
 const SKILLS=[
@@ -11,6 +11,8 @@ const SKILLS=[
  {id:"shadow",dom:"mantiq",min:36},{id:"shapes",dom:"mantiq",min:36},{id:"spatial",dom:"mantiq",min:36},{id:"pattern",dom:"mantiq",min:40},{id:"seriation",dom:"mantiq",min:42},{id:"odd",dom:"mantiq",min:44},{id:"puzzle",dom:"mantiq",min:38},{id:"diff",dom:"mantiq",min:48},
  {id:"emotion",dom:"hislar",min:36},{id:"situation",dom:"hislar",min:40},{id:"social",dom:"hislar",min:44},{id:"tom",dom:"hislar",min:50},
  {id:"pop",dom:"motor",min:36},{id:"trace",dom:"motor",min:36},{id:"dots",dom:"motor",min:46},{id:"maze",dom:"motor",min:44},
+ /* v9: Ajoyib olam — atrof-olam haqida tasavvurlar */
+ {id:"colors",dom:"olam",min:30},{id:"sounds",dom:"olam",min:30},{id:"sorting",dom:"olam",min:38},{id:"habitat",dom:"olam",min:42},{id:"seasons",dom:"olam",min:44},{id:"jobs",dom:"olam",min:46},
  /* v5: harakatli o'yinlar */
  {id:"catcher",dom:"motor",min:36,act:1},{id:"flyer",dom:"motor",min:40,act:1},{id:"whack",dom:"diqqat",min:36,act:1},{id:"racer",dom:"son",min:42,act:1},{id:"feed",dom:"nutq",min:36,act:1},{id:"balloon",dom:"mantiq",min:36,act:1},{id:"smile",dom:"hislar",min:36,act:1}];
 const SK=Object.fromEntries(SKILLS.map(s=>[s.id,s]));
@@ -37,6 +39,8 @@ const TRACE=["M100 280 L900 280","M100 400 Q500 120 900 400","M80 280 C230 100 3
 const SOURCES=[
  ["«Ilk qadam» maktabgacha ta'lim muassasasining Davlat o'quv dasturi (2018)","https://www.unicef.org/uzbekistan/media/3771/file/"],
  ["Ilk va maktabgacha yoshdagi bolalar rivojlanishiga qo'yiladigan Davlat talablari (2018)","https://www.unicef.org/uzbekistan/media/3761/file/"],
+ ["Venger L.A. va b. «Sensor tarbiya» (rang etalonlari, 3–4 yosh)","https://ru.wikipedia.org/wiki/Венгер,_Леонид_Абрамович"],
+ ["Rosch E. Principles of categorization (1978) — bolalarda tasniflash","https://doi.org/10.4324/9781032633275-4"],
  ["IDELA — International Development and Early Learning Assessment (Save the Children)","https://idela-network.org/about/"],
  ["Klinkenberg, Straatemeier & van der Maas (2011). Computer adaptive practice of Maths ability (Math Garden)","https://dare.uva.nl/id/de65bb65-d198-4dbc-ac7b-bc25ca23e627"],
  ["Hirsh-Pasek et al. (2015). Putting Education in “Educational” Apps","https://www.psychologicalscience.org/publications/educational-apps.html"],

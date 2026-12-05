@@ -49,16 +49,16 @@ function ageTxtL(m){const y=Math.floor(m/12),r=m%12;return UIL===0||UIL===3?`${y
 function blob(r,seed){let d="";const n=14,P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const rr=r*(1+.1*Math.sin(3*a+seed)+.07*Math.cos(5*a+seed*2));P.push([Math.cos(a)*rr,Math.sin(a)*rr*.72])}
  for(let i=0;i<n;i++){const p=P[i],q=P[(i+1)%n];const m=[(p[0]+q[0])/2,(p[1]+q[1])/2];d+=(i?"":`M${((P[n-1][0]+p[0])/2).toFixed(1)} ${((P[n-1][1]+p[1])/2).toFixed(1)}`)+`Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}return d+"Z"}
 function landProg(k,d){const L=k.lands[d];if(!L)return[0,0];const st=L.st||[];return[st.filter(x=>x!=null).length,st.reduce((a,b)=>a+(b||0),0)]}
-const ISL=["son","nutq","diqqat","mantiq","hislar","motor"];
+const ISL=["son","olam","nutq","diqqat","mantiq","hislar","motor"];
 const islNeed=k=>band(ageMo(k))<=4?2:3;
-function islandOpen(k,id){if(DB.set.unlockAll||id==="ijod")return true;const i=ISL.indexOf(id);return i<=0||landProg(k,ISL[i-1])[0]>=islNeed(k)}
+function islandOpen(k,id){if(DB.set.unlockAll||id==="ijod")return true;const i=ISL.indexOf(id);return i<=0||landProg(k,id)[0]>0||landProg(k,ISL[i-1])[0]>=islNeed(k)}
 function guideIsland(k){const open=ISL.filter(id=>islandOpen(k,id));const last=open[open.length-1];if(landProg(k,last)[0]<islNeed(k)&&landProg(k,last)[0]<AB(k).stages)return last;
  const sc=open.map(id=>{const s=domStat(k,id);return[id,landProg(k,id)[0]>=AB(k).stages?99:s.n<6?-10+s.n:s.diff]});sc.sort((a,b)=>a[1]-b[1]);return sc[0][0]}
 const totalStages=k=>ISL.reduce((a,id)=>a+landProg(k,id)[0],0);
 function suggestDom(k){const sc=DOMAINS.filter(d=>!d.free).map(d=>{const s=domStat(k,d.id);return[d.id,s.n<6?-10+s.n:s.diff]});sc.sort((a,b)=>a[1]-b[1]);return sc[0][0]}
 SCREENS.map=v=>{const k=kid();if(!k)return go("profiles");touchDay(k);pack(k.lang);const wide=innerWidth>=innerHeight*0.95;const A=AB(k);
- const POS=wide?{r:92,p:{son:[150,190],nutq:[400,135],diqqat:[650,195],mantiq:[880,160],hislar:[260,465],motor:[540,480],ijod:[820,445]}}:{r:86,p:{son:[160,170],nutq:[440,260],diqqat:[160,420],mantiq:[440,530],hislar:[160,690],motor:[440,800],ijod:[200,950]}};
- const sug=guideIsland(k),R=POS.r;const order=["son","nutq","diqqat","mantiq","hislar","motor","ijod"];
+ const POS=wide?{r:88,p:{son:[130,190],olam:[370,135],nutq:[610,195],diqqat:[850,150],mantiq:[130,470],hislar:[370,500],motor:[610,455],ijod:[850,485]}}:{r:84,p:{son:[160,170],olam:[440,260],nutq:[160,420],diqqat:[440,530],mantiq:[160,690],hislar:[440,800],motor:[160,950],ijod:[440,1070]}};
+ const sug=guideIsland(k),R=POS.r;const order=["son","olam","nutq","diqqat","mantiq","hislar","motor","ijod"];
  const route=order.map(id=>POS.p[id]).map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" ");
  const isl=DOMAINS.map((D,i)=>{const[x,y]=POS.p[D.id];const[done,st]=landProg(k,D.id);const nm=landName(D.id);const w=150;const open=islandOpen(k,D.id);
   return `<g class="isl ${D.id===sug?"sug":""} ${open?"":"locked"}" data-d="${D.id}" transform="translate(${x} ${y})" style="--dl:${i*.08}s"><ellipse class="foam" rx="${R*1.25}" ry="${R*.62}" cy="${R*.18}"/>
@@ -72,7 +72,7 @@ SCREENS.map=v=>{const k=kid();if(!k)return go("profiles");touchDay(k);pack(k.lan
   <rect x="-1500" y="-1500" width="4000" height="4000" fill="url(#wv)" class="waves"/><path d="${route}" class="route"/>${liveDecor(wide)}
   <text class="whale tapx" data-fx="whale" x="${wide?560:330}" y="${wide?320:640}" font-size="54">🐳</text><text class="boat tapx" data-fx="boat" x="${POS.p[sug][0]+R*.9}" y="${POS.p[sug][1]+R*.5}" font-size="50">⛵</text>${isl}</svg>
   <header class="hud top"><button class="me" id="meB">${avatarHTML(k,54)}<span><b>${esc(k.name)}</b><small>🔥 ${k.streak} · ⏳ ${minutesLeft(k)}</small></span></button>
-   <div class="sp"></div><div class="pill cpill" title="${t("crystals")}">💎 <b>${Object.keys(k.crystals||{}).length}/6</b></div><div class="pill wpill" title="${t("weekly")}">🗓️ <b>${Math.min(4,weekDays(k))}/4</b></div>${starPill(k)}${musBtn()}<button class="ibtn y" id="shopB" aria-label="${t("shop")}">🛍️</button><button class="ibtn y" id="albB" aria-label="${t("treasure")}">📒</button><button class="ibtn" id="adB" aria-label="${t("grownups")}">${ICON.lock}</button></header>
+   <div class="sp"></div><div class="pill cpill" title="${t("crystals")}">💎 <b>${Object.keys(k.crystals||{}).length}/${ISL.length}</b></div><div class="pill wpill" title="${t("weekly")}">🗓️ <b>${Math.min(4,weekDays(k))}/4</b></div>${starPill(k)}${musBtn()}<button class="ibtn y" id="shopB" aria-label="${t("shop")}">🛍️</button><button class="ibtn y" id="albB" aria-label="${t("treasure")}">📒</button><button class="ibtn" id="adB" aria-label="${t("grownups")}">${ICON.lock}</button></header>
   <button class="arcb ${totalStages(k)>=2||DB.set.unlockAll?"":"lockd"}" id="arcB"><span class="dic">🎮</span><span class="kt"><b>${t("arcade")}</b><small>${t("arcSub")}</small></span></button>
   <button class="daily ${dailyDone?"done":""} ${totalStages(k)>=1||DB.set.unlockAll?"":"lockd"}" id="dayB"><span class="dic">${dailyDone?"✅":"🗺️"}</span><span class="kt"><b>${t("daily")}</b><small>${dailyDone?t("dailyDone"):t("dailySub")}</small></span></button>
   <div class="mzk" id="mzk">${mascot("idle")}<div class="mbub kt">${esc(vtext("m_map"))}</div></div>${petHTML(k)}</div>`;
@@ -87,7 +87,7 @@ SCREENS.map=v=>{const k=kid();if(!k)return go("profiles");touchDay(k);pack(k.lan
  if(!k.story){k.story=1;save();storyIntro()}else if(petCheck(k)){}else if(k.gift!==today())dailyGift(k);else if(weekDays(k)>=4&&!(k.weekDone||{})[weekKey()])weeklyReward(k);else speak(["m_map"]);const rs=()=>{if(SCR==="map"&&(innerWidth>=innerHeight*.95)!==wide)go("map")};addEventListener("resize",rs);onLeave(()=>removeEventListener("resize",rs))};
 
 /* --- orol: bosqichlar yo'li --- */
-const DECOR={son:["🔢","➕","🧮","🎲","🔺"],nutq:["🌳","🌲","🍄","🌿","🦉"],diqqat:["💎","🔮","✨","🕯️","🦇"],mantiq:["⛰️","🧩","🏔️","🦅","🪨"],hislar:["🌸","🌷","💐","🦋","💗"],motor:["🫧","🐟","🌊","🦆","🪷"]};
+const DECOR={son:["🔢","➕","🧮","🎲","🔺"],nutq:["🌳","🌲","🍄","🌿","🦉"],diqqat:["💎","🔮","✨","🕯️","🦇"],mantiq:["⛰️","🧩","🏔️","🦅","🪨"],hislar:["🌸","🌷","💐","🦋","💗"],motor:["🫧","🐟","🌊","🦆","🪷"],olam:["🌍","🦒","🍓","🌈","🐞"]};
 SCREENS.land=(v,dom)=>{if(dom==="ijod")return go("ijod");const k=kid(),D=DOM[dom],A=AB(k),NS=A.stages;const L=k.lands[dom]||(k.lands[dom]={st:[]});const nxt=Math.min(L.st.filter(x=>x!=null).length,NS-1);
  const H=NS*128+300;const pos=i=>({x:50+28*Math.sin(i*1.15),y:H-190-i*128});const pathD=Array.from({length:NS},(_,i)=>pos(i)).map((p,i)=>(i?"L":"M")+p.x+" "+p.y).join(" ");
  const deco=Array.from({length:12},(_,i)=>`<span class="dec" style="left:${(i*37)%92+2}%;top:${(i*157)%(H-60)}px;font-size:${28+(i*13)%30}px">${pick(DECOR[dom])}</span>`).join("");

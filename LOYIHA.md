@@ -120,3 +120,14 @@ Shundan keyin ilova bosh ekranda belgi bo'lib turadi va internetsiz ishlaydi. So
 ## v8.1 — yuklab olingan nusxada ovoz
 - `index.html`ni kompyuterda ikki marta bosib ochganda (file://) brauzer `audio/*.json`ni o'qishga ruxsat bermaydi va ilova robot ovoziga o'tib qolardi. Endi bunday holatda ovoz `audio/<til>.js` orqali yuklanadi — Navoiy ovozi saytdagidek ishlaydi.
 - Telefonga o'rnatilgan (PWA) ilova kesh nomi `bilimdon-v10` ga o'zgardi: bir marta internet bilan ochilganda yangi ovozlar yuklanadi.
+
+## v9 — «Ajoyib olam» oroli (atrof-olam)
+«Ilk qadam»ning bilish sohasidagi atrof-olam tasavvurlari uchun 7-orol (🌍). Xaritada ikkinchi o'rinda (sonlardan keyin) ochiladi.
+- **Ranglar** — 4 asosiy rangdan 10 tagacha; 1-darajada rang namunasi ko'rsatiladi, keyin faqat ovoz; yuqori darajada rangli narsalar (Venger sensor tarbiyasi).
+- **Kim shunday deydi?** — hayvonlar ovozi (11 ta) → hayvonni topish, keyin nomi aytiladi.
+- **Guruhlash** — meva/sabzavot, uy/yovvoyi hayvon, yer/suv/osmon transporti; buyumlar birma-bir chiqadi, to'g'ri qutini bosadi (Rosch: «asosiy daraja» toifalari).
+- **Kim qayerda yashaydi?** — ferma, o'rmon, dengiz, issiq o'lkalar.
+- **Fasllar** — nomi bo'yicha topish → narsa qaysi faslga tegishli.
+- **Kasblar** — asbob → kimga kerak (shifokor, o't o'chiruvchi, oshpaz, dehqon, …).
+- Lug'atga 25 ta yangi so'z (qulupnay, bodring, kartoshka, tuya, bo'ri, kit, kema, vertolyot, …).
+- Ovoz: o'zbekcha va qoraqalpoqcha — Navoiy TTS (quvnoq uslub); ruscha va inglizcha — Chatterbox Multilingual (emotsiya kuchaytirilgan). Generator: `tools/v9/colab_v9.py`.
