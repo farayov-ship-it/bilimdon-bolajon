@@ -1,7 +1,7 @@
 /* Bilimdon Bolajon — tuzilma: sohalar, ko'nikmalar, yosh guruhlari, grafik kontent */
 const DOMAINS=[
  {id:"son",ic:"🔢",col:"#ff8a2b",col2:"#ffc46b"},{id:"nutq",ic:"🌳",col:"#2bb34a",col2:"#8fe27c"},{id:"diqqat",ic:"💎",col:"#7b5cff",col2:"#b9a6ff"},
- {id:"mantiq",ic:"⛰️",col:"#2f8cff",col2:"#8cc3ff"},{id:"hislar",ic:"🌸",col:"#ff4f81",col2:"#ffa3c0"},{id:"motor",ic:"✋",col:"#14b8a6",col2:"#7fe3d6"},{id:"olam",ic:"🌍",col:"#0ea5e9",col2:"#7dd3fc"},{id:"ijod",ic:"🎨",col:"#e9a800",col2:"#ffd95e",free:true}];
+ {id:"mantiq",ic:"⛰️",col:"#2f8cff",col2:"#8cc3ff"},{id:"hislar",ic:"🌸",col:"#ff4f81",col2:"#ffa3c0"},{id:"motor",ic:"✋",col:"#14b8a6",col2:"#7fe3d6"},{id:"olam",ic:"🌍",col:"#0ea5e9",col2:"#7dd3fc"},{id:"soglom",ic:"🍏",col:"#ef4444",col2:"#fca5a5"},{id:"meros",ic:"🏺",col:"#b45309",col2:"#fcd34d"},{id:"maktab",ic:"🎒",col:"#4f46e5",col2:"#a5b4fc"},{id:"ertak",ic:"📖",col:"#9333ea",col2:"#e9d5ff",free:1},{id:"ijod",ic:"🎨",col:"#e9a800",col2:"#ffd95e",free:true}];
 const DOM=Object.fromEntries(DOMAINS.map(d=>[d.id,d]));
 /* min/max — oylarda; bu oraliqdan tashqarida ko'nikma berilmaydi */
 const SKILLS=[
@@ -13,6 +13,14 @@ const SKILLS=[
  {id:"pop",dom:"motor",min:36},{id:"trace",dom:"motor",min:36},{id:"dots",dom:"motor",min:46},{id:"maze",dom:"motor",min:44},
  /* v9: Ajoyib olam — atrof-olam haqida tasavvurlar */
  {id:"colors",dom:"olam",min:30},{id:"sounds",dom:"olam",min:30},{id:"sorting",dom:"olam",min:38},{id:"habitat",dom:"olam",min:42},{id:"seasons",dom:"olam",min:44},{id:"jobs",dom:"olam",min:46},
+ /* v10: Sog'lom va xavfsiz (Ilk qadam: jismoniy rivojlanish va sog'lom turmush) */
+ {id:"body",dom:"soglom",min:30},{id:"hygiene",dom:"soglom",min:36},{id:"danger",dom:"soglom",min:36},{id:"food",dom:"soglom",min:42},{id:"traffic",dom:"soglom",min:44},
+ /* v10: Milliy meros */
+ {id:"milliy",dom:"meros",min:36},{id:"instr",dom:"meros",min:36},{id:"holiday",dom:"meros",min:44},{id:"atlas",dom:"meros",min:44},
+ /* v10: Maktabga tayyorlov */
+ {id:"coins",dom:"maktab",min:52},{id:"write",dom:"maktab",min:54},{id:"read",dom:"maktab",min:58},{id:"clock",dom:"maktab",min:60},
+ /* v10: ertaklar (ertak uyida, nutq sohasiga yoziladi) */
+ {id:"tale",dom:"nutq",min:30,ext:1},
  /* v5: harakatli o'yinlar */
  {id:"catcher",dom:"motor",min:36,act:1},{id:"flyer",dom:"motor",min:40,act:1},{id:"whack",dom:"diqqat",min:36,act:1},{id:"racer",dom:"son",min:42,act:1},{id:"feed",dom:"nutq",min:36,act:1},{id:"balloon",dom:"mantiq",min:36,act:1},{id:"smile",dom:"hislar",min:36,act:1}];
 const SK=Object.fromEntries(SKILLS.map(s=>[s.id,s]));
@@ -41,6 +49,8 @@ const SOURCES=[
  ["Ilk va maktabgacha yoshdagi bolalar rivojlanishiga qo'yiladigan Davlat talablari (2018)","https://www.unicef.org/uzbekistan/media/3761/file/"],
  ["Venger L.A. va b. «Sensor tarbiya» (rang etalonlari, 3–4 yosh)","https://ru.wikipedia.org/wiki/Венгер,_Леонид_Абрамович"],
  ["Rosch E. Principles of categorization (1978) — bolalarda tasniflash","https://doi.org/10.4324/9781032633275-4"],
+ ["WHO (2019). Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age","https://www.who.int/publications/i/item/9789241550536"],
+ ["Whitehurst G.J., Lonigan C.J. (1998). Child development and emergent literacy — dialogic reading","https://doi.org/10.1111/j.1467-8624.1998.tb06247.x"],
  ["IDELA — International Development and Early Learning Assessment (Save the Children)","https://idela-network.org/about/"],
  ["Klinkenberg, Straatemeier & van der Maas (2011). Computer adaptive practice of Maths ability (Math Garden)","https://dare.uva.nl/id/de65bb65-d198-4dbc-ac7b-bc25ca23e627"],
  ["Hirsh-Pasek et al. (2015). Putting Education in “Educational” Apps","https://www.psychologicalscience.org/publications/educational-apps.html"],

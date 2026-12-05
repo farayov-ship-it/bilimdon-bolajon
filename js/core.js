@@ -65,7 +65,10 @@ function domTrend(k,dom){ // sanalar bo'yicha o'rtacha farq
  const map={};for(const s of SKILLS.filter(x=>x.dom===dom)){const st=k.sk[s.id];if(!st)continue;for(const[d,v]of st.h){(map[d]=map[d]||[]).push(v)}}
  return Object.keys(map).sort().map(d=>[d,map[d].reduce((a,b)=>a+b,0)/map[d].length])
 }
-function skillsFor(k,dom){const m=ageMo(k);let l=SKILLS.filter(s=>s.dom===dom&&!s.act&&s.min<=m+2);if(!l.length)l=SKILLS.filter(s=>s.dom===dom&&!s.act).slice(0,2);return l}
+function skillsFor(k,dom){const m=ageMo(k);let l=SKILLS.filter(s=>s.dom===dom&&!s.act&&!s.ext&&s.min<=m+2);if(!l.length)l=SKILLS.filter(s=>s.dom===dom&&!s.act&&!s.ext).slice(0,2);return l}
+/* bola yoshiga mos o'yini bor sohalar (masalan, «Maktab ostonasi» kichkintoylarga ko'rinmaydi) */
+function domOK(k,dom){const m=ageMo(k);return SKILLS.some(s=>s.dom===dom&&!s.act&&!s.ext&&s.min<=m+2)}
+const kidDoms=k=>DOMAINS.filter(d=>!d.free&&domOK(k,d.id));
 function actFor(k,dom){const m=ageMo(k);return SKILLS.filter(s=>s.act&&(!dom||s.dom===dom)&&s.min<=m+2)}
 
 /* ---------- ovoz ---------- */

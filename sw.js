@@ -1,9 +1,9 @@
 /* Bilimdon Bolajon — oflayn ishlash uchun service worker.
    Birinchi ochilishda barcha fayllar (o'yinlar, rasmlar, 4 tildagi ovozlar) qurilmaga yuklanadi —
    keyin ilova internetsiz to'liq ishlaydi. Yangi versiya chiqsa, CACHE nomi o'zgaradi va fayllar yangilanadi. */
-const CACHE="bilimdon-v11";
+const CACHE="bilimdon-v12";
 const ASSETS=["./","./index.html","./css/app.css","./manifest.webmanifest",
- "./js/voice-data.js","./js/i18n.js","./js/i18n-content.js","./js/data.js","./js/core.js","./js/coach.js","./js/fun.js","./js/tasks.js","./js/tasks2.js","./js/tasks3.js","./js/tasks4.js","./js/ui.js","./js/adult.js",
+ "./js/voice-data.js","./js/i18n.js","./js/i18n-content.js","./js/data.js","./js/core.js","./js/coach.js","./js/fun.js","./js/fun2.js","./js/tasks.js","./js/tasks2.js","./js/tasks3.js","./js/tasks4.js","./js/tasks5.js","./js/ui.js","./js/adult.js",
  "./audio/uz.json","./audio/ru.json","./audio/en.json","./audio/kaa.json",
  "./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});

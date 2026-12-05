@@ -131,3 +131,13 @@ Shundan keyin ilova bosh ekranda belgi bo'lib turadi va internetsiz ishlaydi. So
 - **Kasblar** — asbob → kimga kerak (shifokor, o't o'chiruvchi, oshpaz, dehqon, …).
 - Lug'atga 25 ta yangi so'z (qulupnay, bodring, kartoshka, tuya, bo'ri, kit, kema, vertolyot, …).
 - Ovoz: o'zbekcha va qoraqalpoqcha — Navoiy TTS (quvnoq uslub); ruscha va inglizcha — Chatterbox Multilingual (emotsiya kuchaytirilgan). Generator: `tools/v9/colab_v9.py`.
+
+## v10 — 3 ta yangi orol, ertaklar, uydagi topshiriqlar, tadqiqot rejimi
+- **🍏 Sog'lomlar bog'i** («Ilk qadam»: jismoniy rivojlanish va sog'lom turmush): tana a'zolari (rasmdagi bolaga tegib ko'rsatish), gigiyena tartibi (qo'l/tish yuvish, uxlashga tayyorgarlik — ketma-ket bosish), xavfli/xavfsiz narsalar, foydali ovqat va shirinlik, svetofor va «yo'ldan kattalar bilan o'tamiz».
+- **🏺 Milliy meros**: milliy taom va buyumlar (palov, non, somsa, choynak, piyola, do'ppi, beshik, qozon — chizilgan SVG), milliy cholg'ular (doira, dutor, karnay, nay — internetsiz WebAudio sintez), bayramlar (Navro'z, Yangi yil, tug'ilgan kun, Mustaqillik), atlas naqshini davom ettirish.
+- **🎒 Maktab ostonasi** (4,5 yoshdan ko'rinadi): pul sanash (1/2/5 tanga), harf va raqamni barmoq bilan yozish (yo'nalish o'qi, yashil boshlanish nuqtasi), so'z o'qish, soatni bilish (butun/yarim, analog ↔ raqamli).
+- **📖 Ertaklar uyi**: Sholg'om, Bo'g'irsoq, Zumrad va Qimmat — diktor o'qiydi, animatsiyali sahnalar, oxirida 3 ta savol (dialogik o'qish). Javoblar «Ertakni tushunish» ko'nikmasiga yoziladi.
+- **🏠 Uydagi topshiriqlar**: orol bosqichidan keyin real hayot vazifasi (18 ta: «3 ta qizil narsa topib kel», «paypoqlarni juftla», «10 marta sakra» …). Xaritada 🏠 tugma; bajarilgach ota-ona tasdiqlaydi → 3 yulduz + stiker.
+- **🧪 Tadqiqot rejimi** (kattalar paneli): har bir topshiriq vaqti, xatolar, tashlab ketish, namuna ko'rishlar; «Muammoli joylar» avtomatik aniqlanadi; CSV eksport.
+- **Ekran vaqti**: tanaffuslarga ko'z mashqlari qo'shildi; «Uxlash vaqti» (21:00–07:00) sozlamasi; limit tugashiga 2 daqiqa qolganda ogohlantirish.
+- Xarita 11 ta orolga moslashtirildi (keng ekranda ilon izi, tikda zigzag); yoshga mos o'yini bo'lmagan orol ko'rinmaydi.

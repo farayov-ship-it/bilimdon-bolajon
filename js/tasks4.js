@@ -26,14 +26,15 @@ const cdot=c=>`<i class="cdot ${c[0]==="white"?"wh":""}" style="background:${c[1
 const scard=(s,small)=>`<div class="scard ${small?"sm":""}" style="background:${SEAS[s].bg}">${SEAS[s].sc.map(e=>`<span>${e}</span>`).join("")}</div>`;
 
 /* umumiy «qutiga sol» mexanikasi: buyumlar birma-bir chiqadi, bola to'g'ri qutini bosadi */
+const EM=x=>LX[x]?LX[x].e:x,SAYW=x=>LX[x]?["w_"+x]:[];
 function binSort(ctx,{intro,bins,items,binOf,showEx}){
  let i=0,err=0,errHere=0,busy=false;
  const card=h(`<div class="sitem"><span></span></div>`),r=row("bins");ctx.stage.appendChild(card);ctx.stage.appendChild(r);
- const bel=bins.map(([id,ic,ex])=>{const b=h(`<button class="bin" data-b="${id}"><span class="bic">${ic}</span>${showEx&&ex?`<span class="bex">${ex.map(x=>LX[x].e).join("")}</span>`:""}<span class="bin-in"></span></button>`);r.appendChild(b);return b});
- const show=first=>{const it=items[i];card.querySelector("span").textContent=LX[it].e;card.classList.remove("pop","fly");void card.offsetWidth;card.classList.add("pop");errHere=0;
-  if(first)ctx.prompt([intro,"w_"+it],"");else speak(["w_"+it]);ctx.setHint(()=>coachTap(bel.find(b=>b.dataset.b===binOf(items[i]))))};
+ const bel=bins.map(([id,ic,ex])=>{const b=h(`<button class="bin" data-b="${id}"><span class="bic">${ic}</span>${showEx&&ex?`<span class="bex">${ex.map(EM).join("")}</span>`:""}<span class="bin-in"></span></button>`);r.appendChild(b);return b});
+ const show=first=>{const it=items[i];card.querySelector("span").textContent=EM(it);card.classList.remove("pop","fly");void card.offsetWidth;card.classList.add("pop");errHere=0;
+  if(first)ctx.prompt([intro,...SAYW(it)],"");else if(SAYW(it).length)speak(SAYW(it));ctx.setHint(()=>coachTap(bel.find(b=>b.dataset.b===binOf(items[i]))))};
  bel.forEach(b=>b.onclick=async()=>{if(busy||!ctx.alive())return;const it=items[i];
-  if(b.dataset.b===binOf(it)){busy=true;SFX.ok();b.querySelector(".bin-in").insertAdjacentHTML("beforeend",`<i>${LX[it].e}</i>`);b.classList.remove("got");void b.offsetWidth;b.classList.add("got");burst(b,10);card.classList.add("fly");i++;
+  if(b.dataset.b===binOf(it)){busy=true;SFX.ok();b.querySelector(".bin-in").insertAdjacentHTML("beforeend",`<i>${EM(it)}</i>`);b.classList.remove("got");void b.offsetWidth;b.classList.add("got");burst(b,10);card.classList.add("fly");i++;
    await wait(520);busy=false;if(!ctx.alive())return;if(i>=items.length){const sc=err===0?1:err<=1?.7:err<=3?.4:.1;ctx.done(sc,{err},r)}else show(false)}
   else{err++;errHere++;ctx.wrong(b);if(errHere>=2&&DB.set.hints){const ok=bel.find(x=>x.dataset.b===binOf(it));ok&&ok.classList.add("hint");setTimeout(()=>ok&&ok.classList.remove("hint"),1600)}}});
  show(true)}

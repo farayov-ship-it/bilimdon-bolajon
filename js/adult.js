@@ -1,13 +1,13 @@
 /* Bilimdon Bolajon — kattalar paneli (4 til) */
 const SCORED=DOMAINS.filter(d=>!d.free);
 SCREENS.adult=(v,o={})=>{const tab=o.tab||"kids";
- const tabs=[["kids","👧 "+t("tKids")],["report","📊 "+t("tReport")],["group","👥 "+t("tGroup")],["obs","📝 "+t("tObs")],["set","⚙️ "+t("tSet")],["method","🔬 "+t("tMethod")]];
+ const tabs=[["kids","👧 "+t("tKids")],["report","📊 "+t("tReport")],["group","👥 "+t("tGroup")],["obs","📝 "+t("tObs")],["set","⚙️ "+t("tSet")],["lab","🧪 "+t("tLab")],["method","🔬 "+t("tMethod")]];
  v.innerHTML=`<div class="adult"><header class="ahead"><div class="abrand">${mascot("idle")}<div><b>${t("panel")}</b><small>${t("panelSub")}</small></div></div>
  <nav class="atabs">${tabs.map(([k,n])=>`<button data-t="${k}" class="${k===tab||(tab==="form"&&k==="kids")?"on":""}">${n}</button>`).join("")}</nav>
  <select id="uiL" aria-label="${t("sUi")}">${LANGS.map((l,i)=>`<option value="${i}" ${i===UIL?"selected":""}>${l.n}</option>`).join("")}</select><button class="btn s" id="aX">✕ ${t("close")}</button></header><main class="abody" id="ab"></main></div>`;
  v.querySelectorAll(".atabs button").forEach(b=>b.onclick=()=>go("adult",{tab:b.dataset.t,id:o.id}));
  $("uiL").onchange=e=>{setUI(+e.target.value);go("adult",o)};$("aX").onclick=()=>go(DB.kids.length?"profiles":"splash");
- ({kids:aKids,form:aForm,report:aReport,group:aGroup,obs:aObs,set:aSet,method:aMethod})[tab]($("ab"),o)};
+ ({kids:aKids,form:aForm,report:aReport,group:aGroup,obs:aObs,set:aSet,method:aMethod,lab:aLab})[tab]($("ab"),o)};
 const kidSel=id=>`<label class="ksel">${t("child")}: <select id="ks">${DB.kids.map(k=>`<option value="${k.id}" ${k.id===id?"selected":""}>${esc(k.name)} (${ageTxtL(ageMo(k))})</option>`).join("")}</select></label>`;
 const pickKid=o=>DB.kids.find(k=>k.id===o.id)||kid()||DB.kids[0];
 const noKids=ab=>{ab.innerHTML=`<div class="empty"><p>${t("noKids")}</p><button class="btn g" id="nk">＋ ${t("addKid")}</button></div>`;$("nk").onclick=()=>go("adult",{tab:"form"})};
@@ -109,7 +109,7 @@ function aObs(ab,o){if(!DB.kids.length)return noKids(ab);const k=pickKid(o);cons
 function aSet(ab){const S=DB.set;const tg=(id,a,b)=>`<div class="setr"><div><b>${t(a)}</b><small>${t(b)}</small></div><button class="tgl ${S[id]?"on":""}" data-s="${id}" aria-label="${esc(t(a))}"></button></div>`;
  ab.innerHTML=`<h2>${t("tSet")}</h2><div class="setbox">${tg("voice","sVoice","sVoiceD")}<div class="setr"><div><b>${t("voiceCheck")}</b><small>${LANGS.map(l=>l.n).join(" · ")}</small></div><div class="vtest">${LANGS.map(l=>`<button class="btn s" data-vl="${l.id}">🔊 ${l.id.toUpperCase()}</button>`).join("")}</div></div>
  <div class="setr col"><div><b>${t("sCloud")}</b><small>${t("sCloudD")}</small></div><div class="azrow"><input id="azK" type="password" placeholder="${t("sKey")}" value="${esc((S.az||{}).key||"")}" autocomplete="off"><input id="azR" placeholder="${t("sRegion")}: westeurope" value="${esc((S.az||{}).region||"")}"><button class="btn s" id="azS">💾 ${t("save")}</button><button class="btn s" id="azT">🔊 ${t("sTest")}</button></div></div>
- ${tg("snd","sSnd","sSndD")}${tg("music","sMusic","sMusicD")}${tg("kidTxt","sKidTxt","sKidTxtD")}${tg("unlockAll","sUnlock","sUnlockD")}${tg("adapt","sAdapt","sAdaptD")}${tg("hints","sHints","sHintsD")}${tg("limAuto","sLim","sLimD")}<div class="setr"><div><b>${t("sReplay")}</b><small>${t("sReplayD")}</small></div><button class="btn s" id="rpl">🔁</button></div>
+ ${tg("snd","sSnd","sSndD")}${tg("music","sMusic","sMusicD")}${tg("kidTxt","sKidTxt","sKidTxtD")}${tg("unlockAll","sUnlock","sUnlockD")}${tg("adapt","sAdapt","sAdaptD")}${tg("hints","sHints","sHintsD")}${tg("limAuto","sLim","sLimD")}${tg("night","sNight","sNightD")}<div class="setr"><div><b>${t("sReplay")}</b><small>${t("sReplayD")}</small></div><button class="btn s" id="rpl">🔁</button></div>
  <div class="setr"><div><b>${t("sLimM")}</b></div><select id="lim">${[10,15,20,25,30,40,60].map(x=>`<option ${S.lim===x?"selected":""}>${x}</option>`).join("")}</select></div>
  <div class="setr"><div><b>${t("sBrk")}</b><small>${t("sBrkD")}</small></div><select id="brk">${[5,8,10,15,20].map(x=>`<option ${S.brk===x?"selected":""}>${x}</option>`).join("")}</select></div></div>
  <h2>📲 ${t("inst")}</h2><div class="setbox"><p class="note">${t("instD")}</p><p id="offst" class="note"></p><div class="acts left"><button class="btn g instB" id="inB" ${INSTALL_EVT?"":"hidden"}>${t("instBtn")}</button></div><p class="note">${isStandalone()?t("instDone"):(isIOS()?t("instIOS"):t("instAnd"))}</p></div>

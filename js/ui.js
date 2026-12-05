@@ -49,18 +49,20 @@ function ageTxtL(m){const y=Math.floor(m/12),r=m%12;return UIL===0||UIL===3?`${y
 function blob(r,seed){let d="";const n=14,P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;const rr=r*(1+.1*Math.sin(3*a+seed)+.07*Math.cos(5*a+seed*2));P.push([Math.cos(a)*rr,Math.sin(a)*rr*.72])}
  for(let i=0;i<n;i++){const p=P[i],q=P[(i+1)%n];const m=[(p[0]+q[0])/2,(p[1]+q[1])/2];d+=(i?"":`M${((P[n-1][0]+p[0])/2).toFixed(1)} ${((P[n-1][1]+p[1])/2).toFixed(1)}`)+`Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}return d+"Z"}
 function landProg(k,d){const L=k.lands[d];if(!L)return[0,0];const st=L.st||[];return[st.filter(x=>x!=null).length,st.reduce((a,b)=>a+(b||0),0)]}
-const ISL=["son","olam","nutq","diqqat","mantiq","hislar","motor"];
+const ISL0=["son","olam","soglom","nutq","diqqat","mantiq","hislar","motor","meros","maktab"];
+const islList=k=>ISL0.filter(id=>DB.set.unlockAll||domOK(k,id));let ISL=ISL0;
 const islNeed=k=>band(ageMo(k))<=4?2:3;
-function islandOpen(k,id){if(DB.set.unlockAll||id==="ijod")return true;const i=ISL.indexOf(id);return i<=0||landProg(k,id)[0]>0||landProg(k,ISL[i-1])[0]>=islNeed(k)}
-function guideIsland(k){const open=ISL.filter(id=>islandOpen(k,id));const last=open[open.length-1];if(landProg(k,last)[0]<islNeed(k)&&landProg(k,last)[0]<AB(k).stages)return last;
+function islandOpen(k,id){if(DB.set.unlockAll||id==="ijod"||id==="ertak")return true;const I=islList(k),i=I.indexOf(id);if(i<0)return false;return i<=0||landProg(k,id)[0]>0||landProg(k,I[i-1])[0]>=islNeed(k)}
+function guideIsland(k){const open=islList(k).filter(id=>islandOpen(k,id));const last=open[open.length-1];if(landProg(k,last)[0]<islNeed(k)&&landProg(k,last)[0]<AB(k).stages)return last;
  const sc=open.map(id=>{const s=domStat(k,id);return[id,landProg(k,id)[0]>=AB(k).stages?99:s.n<6?-10+s.n:s.diff]});sc.sort((a,b)=>a[1]-b[1]);return sc[0][0]}
-const totalStages=k=>ISL.reduce((a,id)=>a+landProg(k,id)[0],0);
-function suggestDom(k){const sc=DOMAINS.filter(d=>!d.free).map(d=>{const s=domStat(k,d.id);return[d.id,s.n<6?-10+s.n:s.diff]});sc.sort((a,b)=>a[1]-b[1]);return sc[0][0]}
-SCREENS.map=v=>{const k=kid();if(!k)return go("profiles");touchDay(k);pack(k.lang);const wide=innerWidth>=innerHeight*0.95;const A=AB(k);
- const POS=wide?{r:88,p:{son:[130,190],olam:[370,135],nutq:[610,195],diqqat:[850,150],mantiq:[130,470],hislar:[370,500],motor:[610,455],ijod:[850,485]}}:{r:84,p:{son:[160,170],olam:[440,260],nutq:[160,420],diqqat:[440,530],mantiq:[160,690],hislar:[440,800],motor:[160,950],ijod:[440,1070]}};
- const sug=guideIsland(k),R=POS.r;const order=["son","olam","nutq","diqqat","mantiq","hislar","motor","ijod"];
+const totalStages=k=>islList(k).reduce((a,id)=>a+landProg(k,id)[0],0);
+function suggestDom(k){const sc=kidDoms(k).map(d=>{const s=domStat(k,d.id);return[d.id,s.n<6?-10+s.n:s.diff]});sc.sort((a,b)=>a[1]-b[1]);return sc[0][0]}
+SCREENS.map=v=>{const k=kid();if(!k)return go("profiles");if(isNight()&&!(DB.nightOk&&Date.now()-DB.nightOk<600000))return go("night");touchDay(k);pack(k.lang);const wide=innerWidth>=innerHeight*0.95;const A=AB(k);
+ const order=["son","olam","soglom","nutq","diqqat","mantiq","hislar","motor","meros","maktab","ertak","ijod"].filter(id=>id==="ertak"||id==="ijod"||islList(k).includes(id));
+ const POS={r:wide?88:84,p:{}};order.forEach((id,i)=>{if(wide){const r=Math.floor(i/4),c=r%2?3-i%4:i%4;POS.p[id]=[130+c*240,170+r*290+[20,-35,25,-20][(i+r)%4]]}else{POS.p[id]=[i%2?440:160,170+i*125]}});
+ const sug=guideIsland(k),R=POS.r;
  const route=order.map(id=>POS.p[id]).map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" ");
- const isl=DOMAINS.map((D,i)=>{const[x,y]=POS.p[D.id];const[done,st]=landProg(k,D.id);const nm=landName(D.id);const w=150;const open=islandOpen(k,D.id);
+ const isl=DOMAINS.filter(D=>POS.p[D.id]).map((D,i)=>{const[x,y]=POS.p[D.id];const[done,st]=landProg(k,D.id);const nm=landName(D.id);const w=150;const open=islandOpen(k,D.id);
   return `<g class="isl ${D.id===sug?"sug":""} ${open?"":"locked"}" data-d="${D.id}" transform="translate(${x} ${y})" style="--dl:${i*.08}s"><ellipse class="foam" rx="${R*1.25}" ry="${R*.62}" cy="${R*.18}"/>
   <path d="${blob(R*1.06,i*1.7)}" fill="#f2d48c" transform="translate(0 ${R*.12})"/><path d="${blob(R*.92,i*1.7+.4)}" fill="${D.col}"/><path d="${blob(R*.7,i*2.3)}" fill="${D.col2}" opacity=".55" transform="translate(${-R*.12} ${-R*.1})"/>
   <circle cx="${-R*.55}" cy="${-R*.05}" r="${R*.13}" fill="#2e8b3a"/><circle cx="${R*.6}" cy="${R*.12}" r="${R*.11}" fill="#2e8b3a"/><text class="lic" y="${R*.18}" font-size="${R*.85}">${D.ic}</text>${k.crystals&&k.crystals[D.id]?`<text class="cry" x="${R*.62}" y="${-R*.45}" font-size="${R*.5}">💎</text>`:""}<text class="spark" x="${-R*.9}" y="${-R*.6}" font-size="${R*.28}">✨</text>
@@ -72,10 +74,10 @@ SCREENS.map=v=>{const k=kid();if(!k)return go("profiles");touchDay(k);pack(k.lan
   <rect x="-1500" y="-1500" width="4000" height="4000" fill="url(#wv)" class="waves"/><path d="${route}" class="route"/>${liveDecor(wide)}
   <text class="whale tapx" data-fx="whale" x="${wide?560:330}" y="${wide?320:640}" font-size="54">🐳</text><text class="boat tapx" data-fx="boat" x="${POS.p[sug][0]+R*.9}" y="${POS.p[sug][1]+R*.5}" font-size="50">⛵</text>${isl}</svg>
   <header class="hud top"><button class="me" id="meB">${avatarHTML(k,54)}<span><b>${esc(k.name)}</b><small>🔥 ${k.streak} · ⏳ ${minutesLeft(k)}</small></span></button>
-   <div class="sp"></div><div class="pill cpill" title="${t("crystals")}">💎 <b>${Object.keys(k.crystals||{}).length}/${ISL.length}</b></div><div class="pill wpill" title="${t("weekly")}">🗓️ <b>${Math.min(4,weekDays(k))}/4</b></div>${starPill(k)}${musBtn()}<button class="ibtn y" id="shopB" aria-label="${t("shop")}">🛍️</button><button class="ibtn y" id="albB" aria-label="${t("treasure")}">📒</button><button class="ibtn" id="adB" aria-label="${t("grownups")}">${ICON.lock}</button></header>
+   <div class="sp"></div><div class="pill cpill" title="${t("crystals")}">💎 <b>${Object.keys(k.crystals||{}).length}/${islList(k).length}</b></div><div class="pill wpill" title="${t("weekly")}">🗓️ <b>${Math.min(4,weekDays(k))}/4</b></div>${starPill(k)}${musBtn()}<button class="ibtn y" id="shopB" aria-label="${t("shop")}">🛍️</button><button class="ibtn y" id="albB" aria-label="${t("treasure")}">📒</button><button class="ibtn" id="adB" aria-label="${t("grownups")}">${ICON.lock}</button></header>
   <button class="arcb ${totalStages(k)>=2||DB.set.unlockAll?"":"lockd"}" id="arcB"><span class="dic">🎮</span><span class="kt"><b>${t("arcade")}</b><small>${t("arcSub")}</small></span></button>
   <button class="daily ${dailyDone?"done":""} ${totalStages(k)>=1||DB.set.unlockAll?"":"lockd"}" id="dayB"><span class="dic">${dailyDone?"✅":"🗺️"}</span><span class="kt"><b>${t("daily")}</b><small>${dailyDone?t("dailyDone"):t("dailySub")}</small></span></button>
-  <div class="mzk" id="mzk">${mascot("idle")}<div class="mbub kt">${esc(vtext("m_map"))}</div></div>${petHTML(k)}</div>`;
+  ${missionHTML(k)}<div class="mzk" id="mzk">${mascot("idle")}<div class="mbub kt">${esc(vtext("m_map"))}</div></div>${petHTML(k)}</div>`;
  {const xs=Object.values(POS.p).map(p=>p[0]),ys=Object.values(POS.p).map(p=>p[1]);const bb={x:Math.min(...xs)-R*1.3,y:Math.min(...ys)-R*1.05};bb.w=Math.max(...xs)+R*1.3-bb.x;bb.h=Math.max(...ys)+R*1.6-bb.y;
   const sv=v.querySelector(".world"),r=sv.getBoundingClientRect();const top=80,bot=wide?90:150,sc=Math.min(r.width/bb.w,(r.height-top-bot)/bb.h);const vw=r.width/sc,vh=r.height/sc;
   sv.setAttribute("viewBox",`${bb.x+bb.w/2-vw/2} ${bb.y-top/sc-((r.height-top-bot)/sc-bb.h)/2} ${vw} ${vh}`)}
@@ -83,12 +85,12 @@ SCREENS.map=v=>{const k=kid();if(!k)return go("profiles");touchDay(k);pack(k.lan
  const nope=el=>{SFX.bad();el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),450);speak(["m_locked"]);setTimeout(()=>{const g=guideEl();g&&coachTap(g,1)},500)};
  v.querySelectorAll(".isl").forEach(g=>g.onclick=()=>{if(g.classList.contains("locked"))return nope(g);SFX.whoosh();go("land",g.dataset.d)});
  v.querySelectorAll(".tapx").forEach(el=>el.addEventListener("pointerdown",e=>{e.stopPropagation();liveTap(el)}));$("mzk").onclick=()=>tickle($("mzk"));$("petB").onclick=()=>petTap($("petB"),k);screenHint(guideEl,7000);
- $("meB").onclick=()=>go("profiles");$("albB").onclick=()=>go("album");$("shopB").onclick=()=>go("shop");$("adB").onclick=()=>gate(()=>go("adult",{tab:"report",id:k.id}));$("dayB").onclick=e=>{if(e.currentTarget.classList.contains("lockd"))return nope(e.currentTarget);SFX.chest();startDaily()};$("arcB").onclick=e=>{if(e.currentTarget.classList.contains("lockd"))return nope(e.currentTarget);SFX.tap();go("arcade")};
- if(!k.story){k.story=1;save();storyIntro()}else if(petCheck(k)){}else if(k.gift!==today())dailyGift(k);else if(weekDays(k)>=4&&!(k.weekDone||{})[weekKey()])weeklyReward(k);else speak(["m_map"]);const rs=()=>{if(SCR==="map"&&(innerWidth>=innerHeight*.95)!==wide)go("map")};addEventListener("resize",rs);onLeave(()=>removeEventListener("resize",rs))};
+ $("meB").onclick=()=>go("profiles");if($("msnB"))$("msnB").onclick=()=>{SFX.tap();missionOv(k,false)};$("albB").onclick=()=>go("album");$("shopB").onclick=()=>go("shop");$("adB").onclick=()=>gate(()=>go("adult",{tab:"report",id:k.id}));$("dayB").onclick=e=>{if(e.currentTarget.classList.contains("lockd"))return nope(e.currentTarget);SFX.chest();startDaily()};$("arcB").onclick=e=>{if(e.currentTarget.classList.contains("lockd"))return nope(e.currentTarget);SFX.tap();go("arcade")};
+ if(!k.story){k.story=1;save();storyIntro()}else if(petCheck(k)){}else if(missionCheck(k)){}else if(k.gift!==today())dailyGift(k);else if(minutesLeft(k)<=2)speak(["m_soon"]);else if(weekDays(k)>=4&&!(k.weekDone||{})[weekKey()])weeklyReward(k);else speak(["m_map"]);const rs=()=>{if(SCR==="map"&&(innerWidth>=innerHeight*.95)!==wide)go("map")};addEventListener("resize",rs);onLeave(()=>removeEventListener("resize",rs))};
 
 /* --- orol: bosqichlar yo'li --- */
-const DECOR={son:["🔢","➕","🧮","🎲","🔺"],nutq:["🌳","🌲","🍄","🌿","🦉"],diqqat:["💎","🔮","✨","🕯️","🦇"],mantiq:["⛰️","🧩","🏔️","🦅","🪨"],hislar:["🌸","🌷","💐","🦋","💗"],motor:["🫧","🐟","🌊","🦆","🪷"],olam:["🌍","🦒","🍓","🌈","🐞"]};
-SCREENS.land=(v,dom)=>{if(dom==="ijod")return go("ijod");const k=kid(),D=DOM[dom],A=AB(k),NS=A.stages;const L=k.lands[dom]||(k.lands[dom]={st:[]});const nxt=Math.min(L.st.filter(x=>x!=null).length,NS-1);
+const DECOR={son:["🔢","➕","🧮","🎲","🔺"],nutq:["🌳","🌲","🍄","🌿","🦉"],diqqat:["💎","🔮","✨","🕯️","🦇"],mantiq:["⛰️","🧩","🏔️","🦅","🪨"],hislar:["🌸","🌷","💐","🦋","💗"],motor:["🫧","🐟","🌊","🦆","🪷"],olam:["🌍","🦒","🍓","🌈","🐞"],soglom:["🍏","🧼","🥕","🚦","💪"],meros:["🏺","🫖","🌷","🥁","🧶"],maktab:["🎒","✏️","📚","🕐","🪙"]};
+SCREENS.land=(v,dom)=>{if(dom==="ijod")return go("ijod");if(dom==="ertak")return go("ertak");const k=kid(),D=DOM[dom],A=AB(k),NS=A.stages;const L=k.lands[dom]||(k.lands[dom]={st:[]});const nxt=Math.min(L.st.filter(x=>x!=null).length,NS-1);
  const H=NS*128+300;const pos=i=>({x:50+28*Math.sin(i*1.15),y:H-190-i*128});const pathD=Array.from({length:NS},(_,i)=>pos(i)).map((p,i)=>(i?"L":"M")+p.x+" "+p.y).join(" ");
  const deco=Array.from({length:12},(_,i)=>`<span class="dec" style="left:${(i*37)%92+2}%;top:${(i*157)%(H-60)}px;font-size:${28+(i*13)%30}px">${pick(DECOR[dom])}</span>`).join("");
  const chestAt=i=>i===Math.floor(NS/2)-1||i===NS-1;
@@ -105,16 +107,16 @@ SCREENS.land=(v,dom)=>{if(dom==="ijod")return go("ijod");const k=kid(),D=DOM[dom
 
 /* --- o'yin dvigateli --- */
 function startRun(o){const k=kid();if(overLimit(k))return go("rest");RUN=Object.assign({i:0,sc:[],tok:Math.random()},o);go("play")}
-function startDaily(){const k=kid();const list=DOMAINS.filter(d=>!d.free).map(d=>{const sk=skillsFor(k,d.id);sk.sort((a,b)=>((k.sk[a.id]||{}).n||0)-((k.sk[b.id]||{}).n||0));return sk[rnd(Math.min(2,sk.length))].id});
+function startDaily(){const k=kid();const dl=kidDoms(k).sort((a,b)=>domStat(k,a.id).n-domStat(k,b.id).n).slice(0,6);const list=dl.map(d=>{const sk=skillsFor(k,d.id);sk.sort((a,b)=>((k.sk[a.id]||{}).n||0)-((k.sk[b.id]||{}).n||0));return sk[rnd(Math.min(2,sk.length))].id});
  const L2=shuffle(list);const ac=actFor(k);if(ac.length)L2[2%L2.length]=pick(ac).id;startRun({daily:true,dom:null,skills:L2,brkAt:3,intro:["m_daily"]})}
-function startPlacement(){const k=kid();const per=band(ageMo(k))<=4?1:2;const list=[];DOMAINS.filter(d=>!d.free).forEach(d=>{sample(skillsFor(k,d.id),per).forEach(s=>list.push(s.id))});
+function startPlacement(){const k=kid();const per=band(ageMo(k))<=4?1:2;const list=[];DOMAINS.filter(d=>["son","nutq","diqqat","mantiq","hislar","motor"].includes(d.id)).forEach(d=>{sample(skillsFor(k,d.id),per).forEach(s=>list.push(s.id))});
  startRun({place:true,dom:null,skills:list,intro:["m_welcome","m_place"]})}
 SCREENS.play=v=>{const k=kid(),D=RUN.dom?DOM[RUN.dom]:{col:RUN.place?"#7b5cff":"#ffb703",col2:RUN.place?"#c9b8ff":"#ffe08a"};
  v.innerHTML=`<div class="play b${band(ageMo(k))}" style="--c:${D.col};--c2:${D.col2}"><header class="pbar"><button class="ibtn" id="pX" aria-label="${t("close")}">${ICON.x}</button>
  <div class="track"><div class="tfill" id="tf"></div><span class="runner" id="rn">${AVATARS[k.av][0]}</span><span class="goal">${RUN.daily||RUN.chest?"🧰":RUN.place?"🎉":"🏁"}</span></div>${powHTML()}${musBtn()}${starPill(k)}</header>
  <div class="guide"><div class="gm" id="gm">${mascot("idle")}</div><div class="bubble" id="bub"></div><button class="spk" id="spk" aria-label="${t("voiceCheck")}">${ICON.snd}</button></div>${petLv(k)>=2?`<div class="ppet" id="ppet">${PET[petLv(k)].e}</div>`:""}
  <div class="stage" id="stage"></div><div class="praise" id="praise"></div></div>`;
- const backTo=RUN.dom;$("pX").onclick=()=>{RUN=null;backTo?go("land",backTo):go(kid().placed?"map":"profiles")};
+ const backTo=RUN.dom;$("pX").onclick=()=>{if(RUN&&RUN.cur&&!RUN.cur.fin){const c=RUN.cur;rlog(k,{s:c.s,d:c.d,ms:Date.now()-c.t0,e:c.err(),quit:1,...(c.demo?{demo:1}:{})});save()}RUN=null;backTo?go("land",backTo):go(kid().placed?"map":"profiles")};
  $("spk").onclick=()=>speak(LASTKEYS);
  if(RUN.intro){const intro=RUN.intro;RUN.intro=null;$("bub").innerHTML=`<span class="bvis">${RUN.place?"🎯":RUN.daily?"🗺️":"✨"}</span><span class="btxt">${esc(intro.map(x=>vtext(x)).join(" "))}</span>`;react("happy");speak(intro).then(()=>{if(RUN&&SCR==="play")nextTask()})}else nextTask()};
 let LASTKEYS=[];
@@ -127,13 +129,13 @@ function nextTask(){const k=kid();if(!RUN)return;setProg();
  const s=RUN.skills[RUN.i],tok=RUN.tok,stage=$("stage");const seen=k.seen||(k.seen={});const demo=!seen[s]&&!SK[s].act;
  let d=RUN.place?clamp(Math.round(5+1.6*(th0(ageMo(k))-1)),AB(k).dMin,AB(k).dMax):pickD(k,s);
  if(demo)d=AB(k).dMin;else if(!RUN.place)d=Math.min(d,diffCap(k,s));
- stage.innerHTML="";stage.className="stage t-"+s+(demo?" demo":"");const t0=Date.now();let fin=false,firstPrompt=true;stopCoach();HINT.fn=null;
+ stage.innerHTML="";stage.className="stage t-"+s+(demo?" demo":"");const t0=Date.now();let fin=false,firstPrompt=true,nErr=0;RUN.cur={s,d,t0,demo,fin:false,err:()=>nErr};stopCoach();HINT.fn=null;
  const ctx={d,A:AB(k),stage,k,demo,alive:()=>!!RUN&&RUN.tok===tok&&SCR==="play"&&!fin,
   prompt:(keys,vis="",silent)=>{const b=$("bub");if(!b)return;b.innerHTML=(vis?`<span class="bvis">${vis}</span>`:"")+`<span class="btxt">${keys.filter(x=>!(vis&&keys.length>1&&/^n_/.test(x))).map(x=>esc(vtext(x))).join(" ")}</span>`;b.classList.toggle("novis",!vis);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");LASTKEYS=keys;
    if(!silent){speak(demo&&firstPrompt?["a_watch",...keys]:keys)}else if(demo&&firstPrompt)speak(["a_watch"]);firstPrompt=false},
   setHint:fn=>{HINT.fn=fn;HINT.ctx=ctx;HINT.lastShow=Date.now();if(demo)SPEAKING.then(()=>wait(350)).then(()=>{if(ctx.alive()&&HINT.fn===fn){HINT.lastShow=Date.now();fn()}})},
-  wrong:el=>{SFX.bad();if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}react("oops");if(demo){if(HINT.fn)setTimeout(()=>{if(ctx.alive()&&HINT.fn){HINT.lastShow=Date.now();HINT.fn()}},700)}else if(Math.random()<.35)speak([pick(["f_try","f_think"])],{queue:true})},
-  done:(score,meta,el)=>{if(fin)return;fin=true;stopCoach();HINT.fn=null;
+  wrong:el=>{nErr++;SFX.bad();if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}react("oops");if(demo){if(HINT.fn)setTimeout(()=>{if(ctx.alive()&&HINT.fn){HINT.lastShow=Date.now();HINT.fn()}},700)}else if(Math.random()<.35)speak([pick(["f_try","f_think"])],{queue:true})},
+  done:(score,meta,el)=>{if(fin)return;fin=true;if(RUN&&RUN.cur)RUN.cur.fin=true;rlog(k,{s,d,ms:Date.now()-t0,e:nErr,...(demo?{demo:1}:{sc:+score.toFixed(2)})});stopCoach();HINT.fn=null;
    if(demo){seen[s]=1;save();SFX.ok();react("happy");praise("👍");if(el)burst(el,24);speak(["a_now"]);SPEAKING.then(()=>wait(500)).then(()=>{if(RUN&&RUN.tok===tok&&SCR==="play")nextTask()});return}
    record(k,s,d,score,Date.now()-t0,meta,RUN.place?1.6:1);RUN.sc.push(score);RUN.i++;
    if(!RUN.place){RUN.pow=score>=.8?(RUN.pow||0)+1:0;powUpdate(RUN.pow);if(RUN.pow>=3){RUN.pow=0;setTimeout(()=>{superCombo(k);powUpdate(0)},700)}
@@ -146,7 +148,7 @@ function nextTask(){const k=kid();if(!RUN)return;setProg();
 /* qiyinlik pog'onasi: bosqich raqamiga qarab yuqori chegara — yengildan sekin-asta qiyinga */
 function diffCap(k,s){const A=AB(k);let c;if(RUN&&RUN.dom&&RUN.idx!=null&&!RUN.arcade)c=A.dMin+1+RUN.idx;else{const n=(k.sk[s]||{}).n||0;c=A.dMin+1+Math.floor(n/2)}return clamp(c,A.dMin,A.dMax)}
 function praise(tx,cls=""){const p=$("praise");if(!p)return;p.textContent=tx;p.className="praise show "+cls;setTimeout(()=>{if(p)p.className="praise"},1200)}
-function finishRun(){const k=kid();const avg=RUN.sc.reduce((a,b)=>a+b,0)/RUN.sc.length;const stars=avg>=.85?3:avg>=.6?2:1;let chest=false;const was=RUN;
+function finishRun(){const k=kid();if(RUN.dom&&!RUN.daily&&!RUN.arcade&&!RUN.place)assignMission(k,RUN.dom);const avg=RUN.sc.reduce((a,b)=>a+b,0)/RUN.sc.length;const stars=avg>=.85?3:avg>=.6?2:1;let chest=false;const was=RUN;
  if(RUN.place){k.placed=true;k.stars+=3;save();RUN=null;showReward(3,null,checkBadges(k),was);return}
  if(RUN.arcade){k.stars+=stars;const nb=checkBadges(k);save();RUN=null;showReward(stars,null,nb,was);return}
  if(RUN.daily){if(!k.daily[today()]){k.daily[today()]=true;chest=true}}
@@ -185,7 +187,7 @@ function moveBreak(cb){const k=kid(),mi=rnd(MOVES.length),m=MOVES[mi],T=20;let t
  $("bkD").onclick=()=>{end();k.moves++;k.stars++;dayRec(k).brk++;save();SFX.ok();speak([pick(["f_0","f_2"])]);cb()}}
 
 /* --- dam olish --- */
-SCREENS.rest=v=>{const k=kid();const weak=DOMAINS.filter(d=>!d.free).map(d=>[d,domStat(k,d.id)]).sort((a,b)=>a[1].diff-b[1].diff)[0][0];
+SCREENS.rest=v=>{const k=kid();const weak=kidDoms(k).map(d=>[d,domStat(k,d.id)]).sort((a,b)=>a[1].diff-b[1].diff)[0][0];
  v.innerHTML=`<div class="sky rest">${hills()}<div class="panel rs"><div class="rsm">${mascot("sleep")}</div><h2 class="kt">${t("restT")}</h2><p class="kt">${t("restP")}</p>
  <div class="tip"><b>${t("idea")}</b> ${esc(RECS[weak.id].low[0][UIL])}</div><div class="acts"><button class="btn big" id="rP">👋 ${kt(t("bye"))}</button><button class="btn s" id="rX">${t("plus10")}</button></div></div></div>`;
  speak(["m_rest"]);$("rP").onclick=()=>go("profiles");$("rX").onclick=()=>gate(()=>{k.ext=k.ext||{};k.ext[today()]=(k.ext[today()]||0)+10;save();go("map")})};
