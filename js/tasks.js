@@ -216,10 +216,10 @@ tom(ctx){const contents=ctx.d>=6&&Math.random()<.5;let fin=false;
   const od=ctx.done;ctx.done=(s,m,e)=>od(s,{tom:s>=.8?1:0},e)}},
 /* ===== MOTORIKA ===== */
 trace(ctx){const d=ctx.d,w=[74,66,60,54,50,46,42,38,34,30][d-1];const path=TRACE[d-1];ctx.prompt(["i_trace"],"🚗🏁");
- const ar=h(`<div class="tracebox"><svg viewBox="0 0 1000 560"><path d="${path}" class="road" stroke-width="${w}"/><path d="${path}" class="roadline"/><path d="${path}" class="donep" stroke-width="${w*.7}" stroke-dasharray="0 99999"/><polyline class="trail" points=""/><text class="flag" font-size="64">🏁</text><text class="car" font-size="62">🚗</text></svg></div>`);ctx.stage.appendChild(ar);
+ const ar=h(`<div class="tracebox"><svg viewBox="0 0 1000 560"><path d="${path}" class="road" stroke-width="${w}"/><path d="${path}" class="roadline"/><path d="${path}" class="donep" stroke-width="${w*.7}" stroke-dasharray="0 99999"/><polyline class="trail" points=""/><text class="flag" font-size="64">🏁</text><image class="car" width="40" height="69" href="${topUrl("car")}"/></svg></div>`);ctx.stage.appendChild(ar);
  const svg=ar.querySelector("svg"),pe=svg.querySelector(".road"),L=pe.getTotalLength(),N=Math.ceil(L/10);const pts=Array.from({length:N+1},(_,i)=>pe.getPointAtLength(i*L/N));const cov=new Array(N+1).fill(false);
  const car=svg.querySelector(".car"),flag=svg.querySelector(".flag"),trail=svg.querySelector(".trail"),doneP=svg.querySelector(".donep");
- const setCar=(x,y)=>{car.setAttribute("x",x-31);car.setAttribute("y",y+22)};setCar(pts[0].x,pts[0].y);flag.setAttribute("x",pts[N].x-20);flag.setAttribute("y",pts[N].y-10);
+ let ca=Math.atan2(pts[Math.min(3,N)].y-pts[0].y,pts[Math.min(3,N)].x-pts[0].x)*57.3+90,cl=null;const setCar=(x,y)=>{if(cl){const dx=x-cl[0],dy=y-cl[1];if(dx*dx+dy*dy>36){let t=Math.atan2(dy,dx)*57.3+90,df=((t-ca)%360+540)%360-180;ca+=df*.5;cl=[x,y]}}else cl=[x,y];car.setAttribute("x",x-20);car.setAttribute("y",y-34);car.setAttribute("transform",`rotate(${ca.toFixed(1)} ${x} ${y})`)};setCar(pts[0].x,pts[0].y);flag.setAttribute("x",pts[N].x-20);flag.setAttribute("y",pts[N].y-10);
  let drawing=false,inside=0,total=0,tp=[],fin=false;
  ctx.setHint(()=>{const m=svg.getScreenCTM();const P=pts.filter((_,i)=>i%2===0).map(q=>{const a=svg.createSVGPoint();a.x=q.x;a.y=q.y;const b=a.matrixTransform(m);return[b.x,b.y]});coachPath(P,1)});const toSvg=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
  const progress=()=>{let i=0;while(i<=N&&cov[i])i++;return i};

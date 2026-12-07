@@ -750,3 +750,4 @@ table.lab th,table.lab td{padding:7px 10px;border-bottom:1px solid #eef2f7;text-
 img.emj{width:1.18em;height:1.18em;vertical-align:-.2em;display:inline-block;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .opt>img.emj:only-child,.sitem img.emj{width:1.12em;height:1.12em;vertical-align:middle}
 image.emjs:not(.tapx){pointer-events:none}
+.bvis img.topcar{height:1.5em;width:auto;vertical-align:middle;transform:rotate(90deg)}
