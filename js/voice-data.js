@@ -332,7 +332,7 @@ const SIT=[
  {p:"🎈🌬️",e:"xafa",t:{uz:"Shari uchib ketdi.",ru:"Его шарик улетел.",en:"His balloon flew away.",kaa:"Sharı ushıp ketti."}},
  {p:"⛈️",e:"qorquv",t:{uz:"Qattiq momaqaldiroq gumburladi.",ru:"Громко загремел гром.",en:"There was a loud clap of thunder.",kaa:"Qattı gúldirmama gúrkiredi."}},
  {p:"🎩🐇",e:"hayron",t:{uz:"Sehrgar shlyapadan quyon chiqardi.",ru:"Фокусник достал из шляпы кролика.",en:"A magician pulled a rabbit out of a hat.",kaa:"Sıyqırshı shlyapadan qoyan shıǵardı."}},
- {p:"👫⚽",e:"xursand",t:{uz:"U do'sti bilan to'p o'ynayapti.",ru:"Он играет в мяч с другом.",en:"He is playing ball with his friend.",kaa:"Ol dosı menen top oynap atır."}},
+ {p:"🧒🧒⚽",e:"xursand",t:{uz:"U do'sti bilan to'p o'ynayapti.",ru:"Он играет в мяч с другом.",en:"He is playing ball with his friend.",kaa:"Ol dosı menen top oynap atır."}},
  {p:"🚂✋",e:"jahl",t:{uz:"Uning o'yinchog'ini tortib olishdi.",ru:"У него отобрали игрушку.",en:"Someone grabbed his toy away.",kaa:"Onıń oyınshıǵın tartıp aldı."}},
  {p:"🎁🦋",e:"hayron",t:{uz:"Qutini ochsa, ichidan kapalak uchib chiqdi.",ru:"Он открыл коробку, а оттуда вылетела бабочка.",en:"He opened a box and a butterfly flew out.",kaa:"Qutını ashsa, ishinen gúbelek ushıp shıqtı."}},
  {p:"🌑",e:"qorquv",t:{uz:"U qorong'i xonada yolg'iz qoldi.",ru:"Он остался один в тёмной комнате.",en:"He is alone in a dark room.",kaa:"Ol qarańǵı bólmede jalǵız qaldı."}},

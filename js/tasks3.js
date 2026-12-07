@@ -2,7 +2,8 @@
    Har bir o'yin rivojlanish ko'nikmasiga bog'langan va natijasi adaptiv dvigatelga (Elo) yoziladi. */
 const EMC={};
 function emoSpr(e,px){px=Math.max(8,Math.round(px));const k=e+"|"+px;if(EMC[k])return EMC[k];const c=document.createElement("canvas");const p=Math.ceil(px*1.3);c.width=c.height=p;const x=c.getContext("2d");
- x.font=`${px}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillText(e,p/2,p/2+px*.08);return EMC[k]=c}
+ const im=typeof emCanvasImg==="function"&&emCanvasImg(e);if(im){x.drawImage(im,(p-px*1.12)/2,(p-px*1.12)/2,px*1.12,px*1.12);return EMC[k]=c}
+ x.font=`${px}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillText(e,p/2,p/2+px*.08);if(typeof EMJREADY!=="undefined"&&!EMJREADY)return c;return EMC[k]=c}
 const SHIMG={};
 function shapeImg(s,fill="#fff"){const k=s+fill;if(SHIMG[k])return SHIMG[k];const im=new Image();im.src="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="${fill}" stroke="rgba(0,0,0,.25)" stroke-width="4">${SHAPES[s]}</svg>`);return SHIMG[k]=im}
 const catE=c=>LEX.filter(w=>w[2]===c).map(w=>w[1]);

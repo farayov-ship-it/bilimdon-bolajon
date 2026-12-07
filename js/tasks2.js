@@ -3,7 +3,7 @@ function puzImage(sc,W=600,H=450){const c=document.createElement("canvas");c.wid
  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,pick(["#7dd3fc","#c4b5fd","#fde68a","#a7f3d0"]));g.addColorStop(1,"#ffffff");x.fillStyle=g;x.fillRect(0,0,W,H);
  x.fillStyle=pick(["#86efac","#fcd34d","#93c5fd","#f9a8d4"]);x.beginPath();x.moveTo(0,H*.72);x.quadraticCurveTo(W*.5,H*.58,W,H*.72);x.lineTo(W,H);x.lineTo(0,H);x.fill();
  x.textAlign="center";x.textBaseline="middle";const P=[[.18,.2,110],[.5,.55,230],[.83,.5,150],[.2,.78,100]];
- sc.forEach((e,i)=>{const[px,py,s]=P[i];x.font=`${s}px serif`;x.fillText(e,px*W,py*H)});
+ sc.forEach((e,i)=>{const[px,py,s]=P[i];const im=typeof emCanvasImg==="function"&&emCanvasImg(e);if(im){const al=x.textAlign,bl=x.textBaseline;const ox=al==="center"?-s/2:0,oy=bl==="middle"?-s/2:bl==="alphabetic"||!bl?-s*.85:0;x.drawImage(im,px*W+ox,py*H+oy,s*1.05,s*1.05)}else{x.font=`${s}px serif`;x.fillText(e,px*W,py*H)}});
  x.strokeStyle="#fff";x.lineWidth=10;x.strokeRect(5,5,W-10,H-10);return c.toDataURL("image/jpeg",.85)}
 Object.assign(TASKS,{
 puzzle(ctx){const[cols,rows]=ctx.d<=2?[2,2]:ctx.d<=5?[3,2]:ctx.d<=8?[3,3]:[4,3];const N=cols*rows;const img=puzImage(pick(PUZ_SCENES));let left=N,err=0,sel=null;

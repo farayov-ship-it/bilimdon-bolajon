@@ -4,31 +4,59 @@
 /* ================= RASMLAR (SVG) ================= */
 const svgw=(inner,vb="0 0 100 100",cls="")=>`<svg class="art ${cls}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
 const ART={
- palov:svgw(`<ellipse cx="50" cy="66" rx="46" ry="20" fill="#2563eb"/><ellipse cx="50" cy="63" rx="40" ry="16" fill="#fff"/><path d="M18 62 Q50 18 82 62 Z" fill="#fde9b0"/><g fill="#fb923c">${[[34,52,-30],[44,44,10],[56,48,-15],[64,56,25],[48,56,0]].map(([x,y,r])=>`<rect x="${x}" y="${y}" width="12" height="3.5" rx="1.5" transform="rotate(${r} ${x} ${y})"/>`).join("")}</g><g fill="#7c2d12"><circle cx="40" cy="38" r="5"/><circle cx="56" cy="34" r="5.5"/><circle cx="50" cy="44" r="4.5"/></g><g fill="#fef3c7">${[[28,58],[36,48],[60,42],[70,58],[52,54]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join("")}</g>`),
- non:svgw(`<circle cx="50" cy="52" r="42" fill="#d97706"/><circle cx="50" cy="52" r="34" fill="#f59e0b"/><circle cx="50" cy="52" r="20" fill="#fcd34d"/><g fill="#92400e">${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return`<circle cx="${50+12*Math.cos(a)}" cy="${52+12*Math.sin(a)}" r="1.8"/>`}).join("")}<circle cx="50" cy="52" r="2"/></g><g fill="#fff7" >${[...Array(8)].map((_,i)=>{const a=i*Math.PI/4+.3;return`<circle cx="${50+27*Math.cos(a)}" cy="${52+27*Math.sin(a)}" r="1.5"/>`}).join("")}</g>`),
- somsa:svgw(`<path d="M50 14 Q56 14 60 22 L88 74 Q92 84 82 86 L18 86 Q8 84 12 74 L40 22 Q44 14 50 14 Z" fill="#f59e0b" stroke="#b45309" stroke-width="3"/><path d="M30 70 Q50 60 70 70" stroke="#b45309" stroke-width="2" fill="none"/><g fill="#fffbeb">${[[44,40],[54,46],[48,56],[60,62],[38,62],[64,74],[34,76]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.2"/>`).join("")}</g>`),
+ palov:svgw(`<defs><radialGradient id="pvR" cx=".4" cy=".35"><stop offset="0" stop-color="#fff8e1"/><stop offset="1" stop-color="#f6d38b"/></radialGradient><linearGradient id="pvP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs>
+  <ellipse cx="50" cy="74" rx="47" ry="17" fill="#0003"/><ellipse cx="50" cy="68" rx="47" ry="19" fill="url(#pvP)"/><ellipse cx="50" cy="65" rx="41" ry="15" fill="#fff"/>${[...Array(10)].map((_,i)=>{const a=i*Math.PI/5;return`<circle cx="${50+44*Math.cos(a)}" cy="${68+16.5*Math.sin(a)}" r="2" fill="#fff"/>`}).join("")}
+  <path d="M14 64 Q22 30 50 26 Q78 30 86 64 Q50 74 14 64 Z" fill="url(#pvR)"/>
+  ${[...Array(26)].map((_,i)=>{const x=20+((i*37)%60),y=40+((i*23)%22);return`<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.3" fill="#fffdf5" transform="rotate(${(i*47)%180} ${x} ${y})"/>`}).join("")}
+  <g fill="#f97316">${[[30,50,-30],[44,44,10],[58,48,-15],[66,56,25],[48,58,0],[36,58,40]].map(([x,y,r])=>`<rect x="${x}" y="${y}" width="13" height="3.4" rx="1.7" transform="rotate(${r} ${x} ${y})"/>`).join("")}</g>
+  <g><ellipse cx="42" cy="36" rx="7" ry="5" fill="#7c2d12"/><ellipse cx="56" cy="33" rx="7.5" ry="5.5" fill="#92400e"/><ellipse cx="50" cy="42" rx="6" ry="4.5" fill="#78350f"/><ellipse cx="54" cy="31" rx="2.5" ry="1.4" fill="#fde68a" opacity=".7"/></g>
+  <g fill="#fef3c7">${[[26,58],[34,46],[62,40],[72,58],[56,54]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2"/>`).join("")}</g>`),
+ somsa:svgw(`<defs><linearGradient id="smG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset=".6" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient></defs>
+  <ellipse cx="50" cy="88" rx="38" ry="6" fill="#0002"/>
+  <path d="M50 12 Q57 12 61 20 L89 72 Q93 84 82 86 L18 86 Q7 84 11 72 L39 20 Q43 12 50 12 Z" fill="url(#smG)" stroke="#92400e" stroke-width="2.5"/>
+  <path d="M44 22 Q30 50 20 78" stroke="#fde68a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+  <path d="M24 74 Q50 64 76 74" stroke="#92400e" stroke-width="2" fill="none" opacity=".6"/>
+  <g fill="#1f2937">${[[46,40],[56,46],[50,56],[62,62],[38,62],[66,74],[34,76],[48,70]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.6" ry="1"/>`).join("")}</g>`),
  choynak:svgw(`<path d="M76 50 Q94 38 92 30 L88 30 Q86 40 72 44 Z" fill="#1d4ed8"/><path d="M24 44 Q8 46 10 60 Q12 72 26 68" stroke="#1d4ed8" stroke-width="5" fill="none"/><ellipse cx="50" cy="62" rx="30" ry="26" fill="#2563eb"/><rect x="30" y="34" width="40" height="8" rx="4" fill="#1e40af"/><circle cx="50" cy="30" r="5" fill="#1e40af"/><g fill="#fff">${[[40,58],[58,66],[48,74],[62,52]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="3.2"/><circle cx="-3" cy="-2.5" r="2.4"/><circle cx="3" cy="-2.5" r="2.4"/><circle cy="-4" r="2.4"/></g>`).join("")}</g>`),
  piyola:svgw(`<path d="M14 40 L86 40 Q84 78 50 84 Q16 78 14 40 Z" fill="#fff" stroke="#93c5fd" stroke-width="2"/><ellipse cx="50" cy="40" rx="36" ry="8" fill="#e0f2fe" stroke="#93c5fd" stroke-width="2"/><path d="M18 52 Q50 60 82 52" stroke="#2563eb" stroke-width="4" fill="none"/><g fill="#2563eb">${[30,42,58,70].map(x=>`<circle cx="${x}" cy="66" r="3"/>`).join("")}</g><ellipse cx="50" cy="84" rx="14" ry="3" fill="#bfdbfe"/>`),
- doppi:svgw(`<path d="M16 72 L22 34 Q50 22 78 34 L84 72 Q50 80 16 72 Z" fill="#111827"/><path d="M16 72 Q50 80 84 72 L84 78 Q50 86 16 78 Z" fill="#374151"/><g fill="#fff">${[[30,52,-20],[50,48,0],[70,52,20]].map(([x,y,r])=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M0 -12 Q7 -4 3 8 Q0 12 -3 8 Q-7 -4 0 -12 Z"/>`).join("")}</g><path d="M22 34 Q50 22 78 34" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" fill="none"/>`),
- beshik:svgw(`<path d="M10 82 Q50 98 90 82" stroke="#92400e" stroke-width="6" fill="none"/><rect x="16" y="30" width="8" height="54" rx="3" fill="#dc2626"/><rect x="76" y="30" width="8" height="54" rx="3" fill="#dc2626"/><path d="M20 30 Q50 6 80 30" stroke="#f59e0b" stroke-width="6" fill="none"/><rect x="22" y="56" width="56" height="20" rx="6" fill="#fcd34d" stroke="#b45309" stroke-width="2"/><path d="M26 62 H74 M26 70 H74" stroke="#dc2626" stroke-width="2"/><circle cx="20" cy="28" r="5" fill="#f59e0b"/><circle cx="80" cy="28" r="5" fill="#f59e0b"/>`),
- qozon:svgw(`<path d="M8 84 Q20 70 30 84 Q40 66 50 84 Q60 68 70 84 Q80 72 92 84 Z" fill="#f97316"/><path d="M16 40 L84 40 Q84 80 50 82 Q16 80 16 40 Z" fill="#1f2937"/><ellipse cx="50" cy="40" rx="36" ry="9" fill="#374151"/><rect x="6" y="40" width="12" height="6" rx="3" fill="#1f2937"/><rect x="82" y="40" width="12" height="6" rx="3" fill="#1f2937"/><path d="M36 28 Q40 20 36 12 M50 28 Q54 20 50 12 M64 28 Q68 20 64 12" stroke="#cbd5e1" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+ doppi:svgw(`<defs><linearGradient id="dpG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#374151"/><stop offset="1" stop-color="#030712"/></linearGradient></defs>
+  <ellipse cx="50" cy="84" rx="36" ry="6" fill="#0002"/>
+  <path d="M16 74 L20 36 Q50 20 80 36 L84 74 Q50 84 16 74 Z" fill="url(#dpG)"/>
+  <path d="M16 74 Q50 84 84 74 L84 80 Q50 90 16 80 Z" fill="#111827"/><path d="M18 76 Q50 86 82 76" stroke="#fff" stroke-width="1.6" stroke-dasharray="2.5 3" fill="none"/>
+  <g fill="#fff">${[[30,54,-18],[50,50,0],[70,54,18]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 -14 Q8 -4 4 9 Q0 14 -4 9 Q-8 -4 0 -14 Z"/><path d="M0 -8 Q3 -2 1.5 4" stroke="#111" stroke-width="1.2" fill="none"/></g>`).join("")}</g>
+  <path d="M20 36 Q50 20 80 36" stroke="#fff" stroke-width="2" stroke-dasharray="3 3" fill="none"/><path d="M30 30 Q42 25 52 25" stroke="#9ca3af" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>`),
+ beshik:svgw(`<defs><linearGradient id="bsW" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b91c1c"/><stop offset=".5" stop-color="#ef4444"/><stop offset="1" stop-color="#b91c1c"/></linearGradient><linearGradient id="bsC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs>
+  <ellipse cx="50" cy="92" rx="40" ry="4" fill="#0002"/>
+  <path d="M8 84 Q50 100 92 84" stroke="#92400e" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <rect x="15" y="28" width="9" height="58" rx="4" fill="url(#bsW)"/><rect x="76" y="28" width="9" height="58" rx="4" fill="url(#bsW)"/>
+  <path d="M19 30 Q50 4 81 30" stroke="#d97706" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M24 26 Q50 8 76 26" stroke="#fde68a" stroke-width="2" fill="none" opacity=".8"/>
+  <rect x="22" y="54" width="56" height="22" rx="7" fill="url(#bsC)" stroke="#b45309" stroke-width="2"/>
+  <path d="M26 60 H74 M26 70 H74" stroke="#dc2626" stroke-width="2.5"/><g fill="#2563eb">${[32,44,56,68].map(x=>`<circle cx="${x}" cy="65" r="2.4"/>`).join("")}</g>
+  <circle cx="19" cy="27" r="5.5" fill="#f59e0b"/><circle cx="81" cy="27" r="5.5" fill="#f59e0b"/><circle cx="17.5" cy="25.5" r="1.8" fill="#fff8" /><circle cx="79.5" cy="25.5" r="1.8" fill="#fff8"/>`),
+ qozon:svgw(`<defs><linearGradient id="qzG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#111827"/><stop offset=".45" stop-color="#4b5563"/><stop offset="1" stop-color="#0f172a"/></linearGradient><radialGradient id="qzF" cx=".5" cy="1"><stop offset="0" stop-color="#fde047"/><stop offset=".6" stop-color="#f97316"/><stop offset="1" stop-color="#dc2626"/></radialGradient></defs>
+  <path d="M8 88 Q18 66 28 86 Q38 60 50 86 Q62 62 72 86 Q82 68 92 88 Z" fill="url(#qzF)"/>
+  <path d="M16 42 L84 42 Q84 82 50 84 Q16 82 16 42 Z" fill="url(#qzG)"/>
+  <ellipse cx="50" cy="42" rx="36" ry="9" fill="#374151"/><ellipse cx="50" cy="43" rx="31" ry="6" fill="#fbbf24"/><g fill="#fef3c7">${[[40,42],[50,44],[60,42],[46,41],[56,45]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.2" ry="1"/>`).join("")}</g>
+  <rect x="5" y="41" width="13" height="6" rx="3" fill="#1f2937"/><rect x="82" y="41" width="13" height="6" rx="3" fill="#1f2937"/>
+  <path d="M30 52 Q32 70 46 78" stroke="#9ca3af" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/>
+  <path d="M36 30 Q40 22 36 14 M50 30 Q54 22 50 14 M64 30 Q68 22 64 14" stroke="#e2e8f0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>`),
  doira:svgw(`<circle cx="50" cy="50" r="42" fill="#7c2d12"/><circle cx="50" cy="50" r="34" fill="#fde68a"/><circle cx="50" cy="50" r="34" fill="none" stroke="#a16207" stroke-width="1" stroke-dasharray="2 3"/>${[...Array(10)].map((_,i)=>{const a=i*Math.PI/5;return`<circle cx="${50+38*Math.cos(a)}" cy="${50+38*Math.sin(a)}" r="3.4" fill="none" stroke="#e5e7eb" stroke-width="2"/>`}).join("")}`),
  dutor:svgw(`<g transform="rotate(-35 50 50)"><rect x="47" y="2" width="6" height="58" rx="2" fill="#92400e"/>${[10,18,26,34,42,50].map(y=>`<rect x="46" y="${y}" width="8" height="1.5" fill="#fde68a"/>`).join("")}<ellipse cx="50" cy="76" rx="16" ry="20" fill="#b45309"/><ellipse cx="50" cy="78" rx="11" ry="14" fill="#d97706"/><line x1="48.5" y1="4" x2="48.5" y2="90" stroke="#f8fafc" stroke-width=".8"/><line x1="51.5" y1="4" x2="51.5" y2="90" stroke="#f8fafc" stroke-width=".8"/><rect x="44" y="0" width="12" height="5" rx="2" fill="#78350f"/></g>`),
  karnay:svgw(`<g transform="rotate(-30 50 50)"><rect x="4" y="47" width="74" height="6" rx="3" fill="#eab308"/><path d="M76 50 L96 36 L96 64 Z" fill="#ca8a04"/><ellipse cx="96" cy="50" rx="3" ry="14" fill="#fde047"/>${[20,40,60].map(x=>`<rect x="${x}" y="45" width="3" height="10" rx="1" fill="#a16207"/>`).join("")}<rect x="2" y="46" width="5" height="8" rx="2" fill="#a16207"/></g>`),
  nay:svgw(`<g transform="rotate(-20 50 50)"><rect x="4" y="44" width="92" height="12" rx="6" fill="#d4a373"/><rect x="4" y="44" width="92" height="4" rx="2" fill="#e9c46a"/>${[30,42,54,66,78].map(x=>`<circle cx="${x}" cy="50" r="2.6" fill="#5b3716"/>`).join("")}<circle cx="14" cy="50" r="3" fill="#5b3716"/><rect x="22" y="44" width="2" height="12" fill="#8d5a2b"/><rect x="88" y="44" width="2" height="12" fill="#8d5a2b"/></g>`)
 };
 /* bola gavdasi: ko'rinadigan rasm + kattalashtirilgan bosish zonalari */
-function bodySVG(){return `<svg class="art body" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><g class="bvis">
- <rect x="76" y="210" width="20" height="62" rx="9" fill="#1d4ed8"/><rect x="104" y="210" width="20" height="62" rx="9" fill="#1d4ed8"/>
+function bodySVG(){return `<svg class="art body" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bsk" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ffe0c4"/><stop offset="1" stop-color="#e9a97c"/></radialGradient><linearGradient id="bsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ea580c"/></linearGradient><linearGradient id="bpn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient><linearGradient id="bhr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4226"/><stop offset="1" stop-color="#2d1b10"/></linearGradient></defs><g class="bvis">
+ <ellipse cx="100" cy="292" rx="52" ry="7" fill="#0002"/><rect x="76" y="210" width="20" height="62" rx="9" fill="url(#bpn)"/><rect x="104" y="210" width="20" height="62" rx="9" fill="url(#bpn)"/>
  <ellipse cx="82" cy="282" rx="20" ry="10" fill="#7c2d12"/><ellipse cx="118" cy="282" rx="20" ry="10" fill="#7c2d12"/>
- <path d="M70 128 L36 182" stroke="#f97316" stroke-width="18" stroke-linecap="round"/><path d="M130 128 L164 182" stroke="#f97316" stroke-width="18" stroke-linecap="round"/>
- <circle cx="34" cy="190" r="13" fill="#f2c39b"/><circle cx="166" cy="190" r="13" fill="#f2c39b"/>
- <rect x="64" y="116" width="72" height="104" rx="22" fill="#f97316"/><ellipse cx="100" cy="176" rx="20" ry="16" fill="#fdba74"/><circle cx="100" cy="176" r="2.5" fill="#c2410c"/>
+ <path d="M70 128 L36 182" stroke="url(#bsh)" stroke-width="18" stroke-linecap="round"/><path d="M130 128 L164 182" stroke="url(#bsh)" stroke-width="18" stroke-linecap="round"/>
+ <circle cx="34" cy="190" r="13" fill="url(#bsk)"/><circle cx="166" cy="190" r="13" fill="url(#bsk)"/>
+ <rect x="64" y="116" width="72" height="104" rx="22" fill="url(#bsh)"/><path d="M74 128 Q78 170 76 205" stroke="#fed7aa" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/><ellipse cx="100" cy="176" rx="20" ry="16" fill="#fdba74"/><circle cx="100" cy="176" r="2.5" fill="#c2410c"/>
  <rect x="92" y="104" width="16" height="16" fill="#f2c39b"/>
  <circle cx="55" cy="72" r="11" fill="#eab08a"/><circle cx="145" cy="72" r="11" fill="#eab08a"/>
- <circle cx="100" cy="68" r="44" fill="#f2c39b"/>
- <path d="M56 62 Q58 18 100 20 Q144 18 146 62 Q132 40 100 38 Q70 40 56 62 Z" fill="#3f2a1d"/>
- <circle cx="83" cy="66" r="6" fill="#1f2937"/><circle cx="117" cy="66" r="6" fill="#1f2937"/><circle cx="85" cy="64" r="2" fill="#fff"/><circle cx="119" cy="64" r="2" fill="#fff"/>
+ <circle cx="100" cy="68" r="44" fill="url(#bsk)"/>
+ <path d="M70 30 Q86 22 104 24" stroke="#a16207" stroke-width="3" fill="none" opacity=".0"/><path d="M56 62 Q58 18 100 20 Q144 18 146 62 Q132 40 100 38 Q70 40 56 62 Z" fill="url(#bhr)"/>
+ <circle cx="83" cy="66" r="6" fill="#1f2937"/><circle cx="117" cy="66" r="6" fill="#1f2937"/><circle cx="85.5" cy="63.5" r="2.4" fill="#fff"/><circle cx="119.5" cy="63.5" r="2.4" fill="#fff"/>
  <ellipse cx="100" cy="80" rx="6" ry="5" fill="#e59a74"/><path d="M86 94 Q100 106 114 94" stroke="#be123c" stroke-width="4" fill="none" stroke-linecap="round"/>
  <circle cx="74" cy="86" r="6" fill="#fda4af" opacity=".6"/><circle cx="126" cy="86" r="6" fill="#fda4af" opacity=".6"/></g>
  <g class="bhit" fill="transparent">
@@ -61,7 +89,7 @@ function seqTap(ctx,{key,steps,vis=""}){const order=steps.slice();let next=0,err
  const track=row("seqtrack");order.forEach((_,i)=>track.appendChild(h(`<div class="slot"><b>${i+1}</b></div>`)));const r=row();ctx.stage.appendChild(track);ctx.stage.appendChild(r);
  const btns=shuffle(order.map((e,i)=>({e,i}))).map(o=>{const b=h(`<button class="opt emo">${o.e}</button>`);b.dataset.i=o.i;r.appendChild(b);return b});
  const hint=()=>coachTap(btns.find(b=>+b.dataset.i===next));ctx.setHint(hint);
- btns.forEach(b=>b.onclick=()=>{if(!ctx.alive()||b.disabled)return;if(+b.dataset.i===next){SFX.ok();b.disabled=true;b.classList.add("used");const sl=track.children[next];sl.innerHTML=b.textContent;sl.classList.add("got");burst(sl,8);next++;
+ btns.forEach(b=>b.onclick=()=>{if(!ctx.alive()||b.disabled)return;if(+b.dataset.i===next){SFX.ok();b.disabled=true;b.classList.add("used");const sl=track.children[next];sl.innerHTML=b.innerHTML;sl.classList.add("got");burst(sl,8);next++;
   if(next>=order.length)ctx.done(err===0?1:err<=1?.7:err<=3?.4:.1,{err},track);else ctx.setHint(hint)}else{err++;ctx.wrong(b)}})}
 
 Object.assign(TASKS,{
@@ -75,13 +103,13 @@ danger(ctx){const n=[3,3,4,4,4,5,5,6,6,6][ctx.d-1];const ex=["🧸","⚽","🔥"
 food(ctx){const n=[3,3,4,4,4,5,5,6,6,6][ctx.d-1];const ex=["🍎","🥕","🍬"];const items=mixItems([FOOD.good,FOOD.sweet],n,ctx.d>=3?ex:[]);
  binSort(ctx,{intro:"i_food",bins:[["good","💪",["🍎","🥕"]],["sweet","🍭",["🍬"]]],items,binOf:x=>FOOD.sweet.includes(x)?"sweet":"good",showEx:ctx.d<=6})},
 traffic(ctx){const r=row();if(ctx.d>=4&&Math.random()<.35){ctx.prompt(["tl_who"],"🛣️");ctx.stage.appendChild(r);
-  return choice(ctx,{items:shuffle(["👩‍👧","🧒","🐕"]),cls:"opt emo",parent:r,render:x=>x,isRight:x=>x==="👩‍👧"})}
+  return choice(ctx,{items:shuffle(["👩🧒","🧒","🐕"]),cls:"opt emo",parent:r,render:x=>x,isRight:x=>x==="👩🧒"})}
  const c=ctx.d<=2?pick(["red","green"]):pick(["red","yellow","green"]);ctx.prompt(["tl_"+c],"");const w=h(`<div class="tlw">${tlightSVG(c)}</div>`);ctx.stage.appendChild(w);ctx.stage.appendChild(r);
  choice(ctx,{items:shuffle(["stop","go"]),cls:"opt emo",parent:r,render:x=>x==="stop"?"✋":"🚶",isRight:x=>x===(c==="green"?"go":"stop"),after:x=>speak([x==="go"?"tl_go":"tl_stop"],{queue:true})})}
 });
 
 /* ================= MILLIY MEROS ================= */
-const MILLIY=["palov","non","somsa","choynak","piyola","doppi","beshik","qozon"];
+const MILLIY=["palov","non","somsa","choynak","piyola","doppi","beshik","qozon"];const MILE={non:"🫓",choynak:"🫖",piyola:"🍵"};const mArt=x=>MILE[x]?`<span class="emo">${MILE[x]}</span>`:ART[x];
 const INSTR=["doira","dutor","karnay","nay"];
 const HOLS={navruz:{sc:["🌷","🥣","☀️"],it:["🌱","🪁"]},newyear:{sc:["🎄","❄️","🕛"],it:["🎅","⛄"]},bday:{sc:["🎂","🎈","🎉"],it:["🥳","🕯️"]},indep:{sc:["🇺🇿","🎆","🎊"],it:[]}};
 /* cholg'u ovozlari — WebAudio sintez (internetsiz ishlaydi) */
@@ -104,7 +132,7 @@ function playInstr(id){let c;try{c=actx()}catch(e){return 0}const t0=c.currentTi
 const hcard=(hk,small)=>`<div class="scard hcard ${small?"sm":""}" style="background:${{navruz:"linear-gradient(180deg,#bbf7d0,#fef9c3)",newyear:"linear-gradient(180deg,#bfdbfe,#f8fafc)",bday:"linear-gradient(180deg,#fbcfe8,#fef3c7)",indep:"linear-gradient(180deg,#bae6fd,#dcfce7)"}[hk]}">${HOLS[hk].sc.map(e=>`<span>${e}</span>`).join("")}</div>`;
 Object.assign(TASKS,{
 milliy(ctx){const k=nopt(ctx,ctx.d<=2?2:ctx.d<=5?3:4);const pool=ctx.d<=3?MILLIY.slice(0,5):MILLIY;const tgt=pick(pool);const items=shuffle([tgt,...sample(MILLIY.filter(x=>x!==tgt),k-1)]);
- ctx.prompt(["i_milliy","ml_"+tgt],"");const r=row();ctx.stage.appendChild(r);choice(ctx,{items,cls:"opt artopt",parent:r,render:x=>ART[x],isRight:x=>x===tgt})},
+ ctx.prompt(["i_milliy","ml_"+tgt],"");const r=row();ctx.stage.appendChild(r);choice(ctx,{items,cls:"opt artopt",parent:r,render:mArt,isRight:x=>x===tgt})},
 instr(ctx){const k=nopt(ctx,ctx.d<=3?2:ctx.d<=6?3:4);const tgt=pick(INSTR);const items=shuffle([tgt,...sample(INSTR.filter(x=>x!==tgt),k-1)]);
  const r=row();const play=()=>{const b=$("bub");b&&b.classList.add("playing");const d=playInstr(tgt);setTimeout(()=>b&&b.classList.remove("playing"),d*1000)};
  ctx.prompt(["i_instr"],`<button class="replay" id="rep">🎵</button>`);ctx.stage.appendChild(r);SPEAKING.then(()=>wait(200)).then(()=>{if(ctx.alive())play()});
@@ -202,10 +230,10 @@ shop(ctx){const n=ctx.d<=2?2:ctx.d<=5?3:ctx.d<=8?4:5;const pool=LEX.filter(w=>["
  const showMs=1800+n*900;
  SPEAKING.then(()=>wait(showMs)).then(()=>{if(!ctx.alive())return;memo.classList.add("gone");setTimeout(()=>memo.remove(),400);
   const bask=h(`<div class="tray shopbask">🧺</div>`),r=row("shelf");ctx.stage.appendChild(bask);ctx.stage.appendChild(r);speak(["i_shop2"]);
-  const btns=shuffle(want.concat(extra)).map(x=>{const b=h(`<button class="opt emo">${LX[x].e}</button>`);b.onclick=()=>{if(!ctx.alive()||b.disabled)return;
+  const btns=shuffle(want.concat(extra)).map(x=>{const b=h(`<button class="opt emo" data-w="${x}">${LX[x].e}</button>`);b.onclick=()=>{if(!ctx.alive()||b.disabled)return;
    if(want.includes(x)){b.disabled=true;b.classList.add("used");SFX.ok();bask.insertAdjacentHTML("beforeend",`<i class="sitm">${LX[x].e}</i>`);got++;if(got>=n)ctx.done(err===0?1:err===1?.6:err<=3?.3:0,{err},bask)}
    else{err++;ctx.wrong(b)}};r.appendChild(b);return b});
-  ctx.setHint(()=>{const b=btns.find(b=>!b.disabled&&want.includes(LEX.find(w=>w[1]===b.textContent)?.[0]));b&&coachTap(b)})})},
+  ctx.setHint(()=>{const b=btns.find(b=>!b.disabled&&want.includes(b.dataset.w));b&&coachTap(b)})})},
 sudoku(ctx){const N=ctx.d<=4?3:4;const sym=sample(["🍎","🍌","🍇","🍓","⭐","🌙","🐱","🐶","🌸","⚽"],N);
  let base=[...Array(N)].map((_,i)=>[...Array(N)].map((_,j)=>(i+j)%N));base=shuffle(base);const cp=shuffle([...Array(N).keys()]);base=base.map(r=>cp.map(c=>r[c]));
  const blanks=ctx.d<=3?1:ctx.d<=6?2:3;const rr=sample([...Array(N).keys()],blanks),cc=sample([...Array(N).keys()],blanks);const cells=rr.map((r,i)=>r*N+cc[i]);let cur=0,err=0;
