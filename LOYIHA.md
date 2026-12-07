@@ -141,3 +141,8 @@ Shundan keyin ilova bosh ekranda belgi bo'lib turadi va internetsiz ishlaydi. So
 - **🧪 Tadqiqot rejimi** (kattalar paneli): har bir topshiriq vaqti, xatolar, tashlab ketish, namuna ko'rishlar; «Muammoli joylar» avtomatik aniqlanadi; CSV eksport.
 - **Ekran vaqti**: tanaffuslarga ko'z mashqlari qo'shildi; «Uxlash vaqti» (21:00–07:00) sozlamasi; limit tugashiga 2 daqiqa qolganda ogohlantirish.
 - Xarita 11 ta orolga moslashtirildi (keng ekranda ilon izi, tikda zigzag); yoshga mos o'yini bo'lmagan orol ko'rinmaydi.
+
+## v10.1 — yangi ovozlar (o'z kompyuterda, RTX 5070 Ti)
+- O'zbekcha (503) va qoraqalpoqcha (503): Navoiy TTS, «warm» (iliq) uslub — «happy» uslubidagi ortiqcha kulgi olib tashlandi; Whisper'da kulgi aniqlansa urinish rad etiladi.
+- Ruscha (494/503) va inglizcha (482/498): Chatterbox Multilingual, exaggeration 0.7 — jonliroq, g'amginlik yo'q. Yasalmagan bir nechta qisqa so'z eskisicha qoldi.
+- Skriptlar: `mahalliy-ovoz/2_ovoz_yasash.bat` (ru/en), `4_navoiy_sokin.bat` (uz/kaa). Windows + NVIDIA, Python 3.13, torch cu128.
