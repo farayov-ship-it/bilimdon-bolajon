@@ -2,9 +2,13 @@
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
 const rint=(a,b)=>a+rnd(b-a+1);
-const pick=a=>a[rnd(a.length)];
+/* «Yangi» tanlash: o'yin ichida yaqinda chiqqan rasmlar/so'zlar takrorlanmasin (bola uchun xilma-xillik) */
+let CURSK=null,CURK=null,CURREC=false;const fkey=v=>v&&typeof v==="object"?JSON.stringify(v).slice(0,80):String(v);
+const pick0=a=>a[rnd(a.length)];
+const pick=a=>{if(!CURSK||!CURK||!a||a.length<3)return pick0(a);const R=(CURK.rec||(CURK.rec={}))[CURSK]||(CURK.rec[CURSK]=[]);const W=Math.min(8,Math.floor(a.length/2));const recent=R.slice(-W);
+ const fresh=a.filter(x=>!recent.includes(fkey(x)));const v=pick0(fresh.length?fresh:a);if(!CURREC){CURREC=true;R.push(fkey(v))}if(R.length>24)R.splice(0,R.length-24);return v};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
-const sample=(a,k)=>shuffle(a).slice(0,k);
+const sample=(a,k)=>{if(!CURSK||!CURK||!a)return shuffle(a).slice(0,k);const R=((CURK.rec||{})[CURSK]||[]).slice(-8);const f=shuffle(a.filter(x=>!R.includes(fkey(x)))),o=shuffle(a.filter(x=>R.includes(fkey(x))));return f.concat(o).slice(0,k)};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const h=(html)=>{const t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstElementChild};

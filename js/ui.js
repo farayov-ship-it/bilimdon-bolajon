@@ -8,7 +8,7 @@ const ICON={
 };
 let SCR=null,CLEAN=[],RUN=null,SINCE=0,TICK=0;
 const onLeave=f=>CLEAN.push(f);
-function go(name,arg){if(window.__upd&&(m0=>m0==="map"||m0==="profiles")(name)){window.__upd=0;location.reload();return}try{stopCoach();HINT.fn=null}catch(e){}if(SCR&&name!==SCR&&!REDUCE&&["map","land","play","album","studio","shop"].includes(name)){const w=h(`<div class="wipe"><i></i><i></i><i></i></div>`);document.body.appendChild(w);setTimeout(()=>w.remove(),900)}hush();CLEAN.forEach(f=>{try{f()}catch(e){}});CLEAN=[];SCR=name;const v=$("view");v.className="";v.innerHTML="";SCREENS[name](v,arg);requestAnimationFrame(()=>v.className="in");window.scrollTo(0,0)}
+function go(name,arg){if(name!=="play"){CURSK=null}if(window.__upd&&(m0=>m0==="map"||m0==="profiles")(name)){window.__upd=0;location.reload();return}try{stopCoach();HINT.fn=null}catch(e){}if(SCR&&name!==SCR&&!REDUCE&&["map","land","play","album","studio","shop"].includes(name)){const w=h(`<div class="wipe"><i></i><i></i><i></i></div>`);document.body.appendChild(w);setTimeout(()=>w.remove(),900)}hush();CLEAN.forEach(f=>{try{f()}catch(e){}});CLEAN=[];SCR=name;const v=$("view");v.className="";v.innerHTML="";SCREENS[name](v,arg);requestAnimationFrame(()=>v.className="in");window.scrollTo(0,0)}
 const hills=()=>`<div class="clouds"><i></i><i></i><i></i></div><svg class="hills" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 110 Q160 30 360 100 T740 80 T1000 95 V200 H0Z" fill="#7fd65f"/><path d="M0 150 Q260 80 520 140 T1000 130 V200 H0Z" fill="#4fba45"/></svg>`;
 const starPill=k=>`<div class="pill star" id="starPill">⭐ <b>${bal(k)}</b></div>`;
 const landName=id=>vtext("l_"+id,klang());
@@ -101,7 +101,7 @@ SCREENS.land=(v,dom)=>{if(dom==="ijod")return go("ijod");if(dom==="ertak")return
  <div class="lscroll" id="ls"><div class="lpath" style="height:${H}px">${deco}<svg class="lroute" viewBox="0 0 100 ${H}" preserveAspectRatio="none"><path d="${pathD}"/></svg>${nodes}</div></div>
  <button class="btn big g lplay" id="lp">▶ ${done>=NS?"🔁":(nxt+1)}</button></div>`;
  $("bk").onclick=()=>go("map");const ls=$("ls");requestAnimationFrame(()=>{ls.scrollTop=pos(nxt).y-ls.clientHeight*.55});
- const play=i=>{const sk=skillsFor(k,dom);const list=shuffle(Array.from({length:A.tasks},(_,j)=>sk[(i*2+j)%sk.length].id));const ac=actFor(k,dom);if(ac.length)list[1%list.length]=ac[i%ac.length].id;startRun({dom,idx:i,skills:list,chest:chestAt(i),ns:NS})};
+ const play=i=>{const sk=skillsFor(k,dom);const list=mixStage(k,dom,Array.from({length:A.tasks},(_,j)=>sk[(i*2+j)%sk.length].id));const ac=actFor(k,dom);if(ac.length)list[1%list.length]=ac[i%ac.length].id;startRun({dom,idx:i,skills:list,chest:chestAt(i),ns:NS})};
  v.querySelectorAll(".node").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i>nxt){SFX.bad();b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),450);speak(["m_locked"]);return}SFX.tap();play(i)});
  $("lp").onclick=()=>play(done>=NS?rnd(NS):nxt);screenHint(()=>document.querySelector(".ov")?null:$("lp"),6000);k.intro=k.intro||{};if(!k.intro[dom]){k.intro[dom]=1;save();landIntro(D)}else speak(["l_"+dom])};
 
@@ -129,10 +129,11 @@ function nextTask(){const k=kid();if(!RUN)return;setProg();
  const s=RUN.skills[RUN.i],tok=RUN.tok,stage=$("stage");const seen=k.seen||(k.seen={});const demo=!seen[s]&&!SK[s].act;
  let d=RUN.place?clamp(Math.round(5+1.6*(th0(ageMo(k))-1)),AB(k).dMin,AB(k).dMax):pickD(k,s);
  if(demo)d=AB(k).dMin;else if(!RUN.place)d=Math.min(d,diffCap(k,s));
- stage.innerHTML="";stage.className="stage t-"+s+(demo?" demo":"");const t0=Date.now();let fin=false,firstPrompt=true,nErr=0;RUN.cur={s,d,t0,demo,fin:false,err:()=>nErr};stopCoach();HINT.fn=null;
+ CURSK=s;CURK=k;CURREC=false;RUN.pc=RUN.pc||{};RUN.pc[s]=(RUN.pc[s]||0)+1;const shortP=!demo&&RUN.pc[s]>=3;stage.innerHTML="";stage.className="stage t-"+s+(demo?" demo":"");const t0=Date.now();let fin=false,firstPrompt=true,nErr=0;RUN.cur={s,d,t0,demo,fin:false,err:()=>nErr};stopCoach();HINT.fn=null;
  const ctx={d,A:AB(k),stage,k,demo,alive:()=>!!RUN&&RUN.tok===tok&&SCR==="play"&&!fin,
   prompt:(keys,vis="",silent)=>{const b=$("bub");if(!b)return;b.innerHTML=(vis?`<span class="bvis">${vis}</span>`:"")+`<span class="btxt">${keys.filter(x=>!(vis&&keys.length>1&&/^n_/.test(x))).map(x=>esc(vtext(x))).join(" ")}</span>`;b.classList.toggle("novis",!vis);b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");LASTKEYS=keys;
-   if(!silent){speak(demo&&firstPrompt?["a_watch",...keys]:keys)}else if(demo&&firstPrompt)speak(["a_watch"]);firstPrompt=false},
+   const sk2=shortP&&keys.length>1&&keys.some(x=>!/^i_/.test(x))?keys.filter(x=>!/^i_/.test(x)):keys;
+   if(!silent){speak(demo&&firstPrompt?["a_watch",...keys]:sk2)}else if(demo&&firstPrompt)speak(["a_watch"]);firstPrompt=false},
   setHint:fn=>{HINT.fn=fn;HINT.ctx=ctx;HINT.lastShow=Date.now();if(demo)SPEAKING.then(()=>wait(350)).then(()=>{if(ctx.alive()&&HINT.fn===fn){HINT.lastShow=Date.now();fn()}})},
   wrong:el=>{nErr++;SFX.bad();if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}react("oops");if(demo){if(HINT.fn)setTimeout(()=>{if(ctx.alive()&&HINT.fn){HINT.lastShow=Date.now();HINT.fn()}},700)}else if(Math.random()<.35)speak([pick(["f_try","f_think"])],{queue:true})},
   done:(score,meta,el)=>{if(fin)return;fin=true;if(RUN&&RUN.cur)RUN.cur.fin=true;rlog(k,{s,d,ms:Date.now()-t0,e:nErr,...(demo?{demo:1}:{sc:+score.toFixed(2)})});stopCoach();HINT.fn=null;
@@ -282,3 +283,11 @@ SCREENS.arcade=v=>{const k=kid();const L=actFor(k);
  <div class="agrid">${L.map((s,i)=>`<button class="acard" data-id="${s.id}" style="--i:${i};--c:${DOM[s.dom].col}"><span class="aic">${ARC_IC[s.id]}</span><b class="kt">${esc(sn(s.id).split(" (")[0])}</b><small>${DOM[s.dom].ic}</small><span class="best">${(k.sk[s.id]||{}).n?"⭐".repeat(Math.min(3,1+Math.floor(((k.sk[s.id]||{}).ok||0)/3))):""}</span></button>`).join("")}</div></div>`;
  $("bk").onclick=()=>go("map");speak(["m_arcade"]);
  v.querySelectorAll(".acard").forEach(b=>b.onclick=()=>{SFX.tap();const id=b.dataset.id;startRun({arcade:true,dom:SK[id].dom,skills:[id]})})};
+
+/* Bosqich tarkibi: bir xil o'yin ketma-ket kelmasin; o'yini kam orolda 1–2 ta «takrorlash» topshirig'i boshqa ochilgan orollardan qo'shiladi (oraliq takrorlash) */
+function mixStage(k,dom,list){let L=shuffle(list);const uniq=new Set(L).size;
+ if(uniq<=2&&L.length>=5){const rev=SKILLS.filter(x=>x.dom!==dom&&!x.act&&!x.ext&&k.sk[x.id]&&k.sk[x.id].n>=3&&x.min<=ageMo(k)+2);const n=Math.min(rev.length,L.length>=8?2:1);sample(rev,n).forEach((r,i)=>{L[Math.floor((i+1)*L.length/(n+1))]=r.id})}
+ const cnt={};L.forEach(x=>cnt[x]=(cnt[x]||0)+1);const out=[];
+ while(out.length<L.length){const last=out[out.length-1];const c=Object.keys(cnt).filter(x=>cnt[x]>0&&x!==last).sort((a,b)=>cnt[b]-cnt[a]+Math.random()*.5);const x=c.length?c[0]:Object.keys(cnt).find(x=>cnt[x]>0);out.push(x);cnt[x]--}
+ L=out;
+ return L}
