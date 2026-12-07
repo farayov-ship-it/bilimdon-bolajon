@@ -716,3 +716,4 @@ body:not(.kidtxt) .guide .bubble{flex:0 0 auto;width:auto;max-width:60vw}
 .tblw{overflow:auto;margin:10px 0}table.lab{border-collapse:collapse;width:100%;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
 table.lab th,table.lab td{padding:7px 10px;border-bottom:1px solid #eef2f7;text-align:left;white-space:nowrap}table.lab th{background:#f1f5f9}table.lab tr.bad td{background:#fff7ed}
 @media (max-height:520px){.bodyw{height:58vh}.writew{height:62vh}.tlw{height:30vh}.seqtrack .slot{width:54px;height:54px;font-size:30px}.opt.artopt{width:92px;height:92px}.tscene{font-size:64px}.book{width:130px}}
+.hlwarn{background:#fff7ed;border-left:5px solid #f97316;margin:10px 0}.hlwarn .btn{margin-left:8px}
