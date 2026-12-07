@@ -21,6 +21,9 @@ const SKILLS=[
  {id:"coins",dom:"maktab",min:52},{id:"write",dom:"maktab",min:54},{id:"read",dom:"maktab",min:58},{id:"clock",dom:"maktab",min:60},
  /* v10: ertaklar (ertak uyida, nutq sohasiga yoziladi) */
  {id:"tale",dom:"nutq",min:30,ext:1},
+ /* v11: tajriba (fan), xotira, mantiq, kun tartibi */
+ {id:"float",dom:"olam",min:42},{id:"magnet",dom:"olam",min:48},{id:"daynight",dom:"olam",min:34},{id:"alive",dom:"olam",min:44},{id:"colormix",dom:"olam",min:46},
+ {id:"shop",dom:"diqqat",min:40},{id:"sudoku",dom:"mantiq",min:48},{id:"routine",dom:"soglom",min:40},
  /* v5: harakatli o'yinlar */
  {id:"catcher",dom:"motor",min:36,act:1},{id:"flyer",dom:"motor",min:40,act:1},{id:"whack",dom:"diqqat",min:36,act:1},{id:"racer",dom:"son",min:42,act:1},{id:"feed",dom:"nutq",min:36,act:1},{id:"balloon",dom:"mantiq",min:36,act:1},{id:"smile",dom:"hislar",min:36,act:1}];
 const SK=Object.fromEntries(SKILLS.map(s=>[s.id,s]));
@@ -34,15 +37,15 @@ const AVATARS=[["🦁","#ffb703"],["🐼","#8ecae6"],["🐰","#ffafcc"],["🦊",
 const STICKERS=["🦄","🐲","🦖","🐳","🦋","🐙","🦜","🦩","🐢","🦔","🐞","🦀","🌈","🚀","🛸","🎡","🏰","⛵","🎈","🎪","🌻","🍄","🌵","🍉","🍩","🧁","🍭","⚽","🎸","🥁","🧸","🪁","👑","💎","⭐","🌙"];
 const LX=Object.fromEntries(LEX.map(w=>[w[0],{id:w[0],e:w[1],c:w[2],w:w[3],syl:w[4]}]));
 const byCat=c=>LEX.filter(w=>w[2]===c).map(w=>w[0]);
-const NEAR=[["meva","sabzavot"],["uy","yovvoyi"],["transport","buyum"],["tabiat","buyum"],["ovqat","meva"],["kiyim","buyum"]];
-const ASSOC=[["cow","milk"],["bee","honey"],["hen","egg"],["fish","water"],["rabbit","carrot"],["monkey","banana"],["rain","umbrella"],["tooth","—🪥"],["key","—🔒"],["cake","gift"],["snow","snowman"],["dog","—🦴"],["pencil","book"],["teapot","—🍵"],["sun","—🕶️"],["fire","—🚒"]];
-const STORIES=[["🥚","🐣","🐥","🐓"],["🌱","🌿","🌷"],["🌱","🌳","🍎"],["☁️","🌧️","🌈"],["🛌","🪥","🥣","🎒"],["🥚","🐛","🦋"],["🌅","☀️","🌇","🌙"],["🧱","🏗️","🏠"],["🌾","🍞","🥪"],["❄️","☃️","☀️","💧"],["👶","🧒","🧑","👴"]];
+const NEAR=[["meva","sabzavot"],["uy","yovvoyi"],["transport","buyum"],["tabiat","buyum"],["ovqat","meva"],["kiyim","buyum"],["qush","hasharot"],["sabzavot","meva"]];
+const ASSOC=[["cow","milk"],["bee","honey"],["hen","egg"],["fish","water"],["rabbit","carrot"],["monkey","banana"],["rain","umbrella"],["tooth","—🪥"],["key","—🔒"],["cake","gift"],["snow","snowman"],["dog","—🦴"],["pencil","book"],["teapot","—🍵"],["sun","—🕶️"],["fire","—🚒"],["foot","shoe"],["snow","glove"],["bee","flower"],["teapot","tea"],["eye","glasses"],["mouse","cheese"],["squirrel","nuts"],["panda","—🎋"],["cat","milk"],["ship","sea"],["plane","cloud"],["tractor","—🌾"],["guitar","—🎵"],["bed","moon"],["penguin","snow"],["camel","—🏜️"],["crown","—👸"],["brush","—🎨"],["phone","—👂"],["rain","rainbow"],["kite","—🌬️"],["scissors","—📄"]];
+const STORIES=[["🥚","🐣","🐥","🐓"],["🌱","🌿","🌷"],["🌱","🌳","🍎"],["☁️","🌧️","🌈"],["🛌","🪥","🥣","🎒"],["🥚","🐛","🦋"],["🌅","☀️","🌇","🌙"],["🧱","🏗️","🏠"],["🌾","🍞","🥪"],["❄️","☃️","☀️","💧"],["👶","🧒","🧑","👴"],["🧊","💧","☁️"],["🌑","🌓","🌕"],["🫘","🌱","🌻"],["🥚","🍳","😋"],["✏️","📝","📬"],["🌧️","☔","🌈"],["🍂","❄️","🌸","☀️"],["🔥","🍲","🥣"],["🛒","🧺","🏠"],["🎨","🖼️","🏆"],["🐣","🐥","🐔"],["🌰","🌱","🌳"]];
 const LISTEN=[{k:"ls1",q:"ls1q",a:"cat",o:["cat","dog","rabbit"]},{k:"ls2",q:"ls2q",a:"apple",o:["apple","banana","carrot"]},{k:"ls3",q:"ls3q",a:"umbrella",o:["umbrella","ball","book"]},{k:"ls4",q:"ls4q",a:"carrot",o:["carrot","apple","bread"]},{k:"ls5",q:"ls5q",a:"snowman",o:["snowman","house","tree"]}];
 const EMOS=["xursand","xafa","jahl","qorquv","hayron"];
 const SHAPES={circle:'<circle cx="50" cy="50" r="44"/>',square:'<rect x="8" y="8" width="84" height="84" rx="6"/>',triangle:'<path d="M50 6 94 90H6z"/>',star:'<path d="M50 4l13 30 32 3-24 21 7 32-28-17-28 17 7-32L5 37l32-3z"/>',heart:'<path d="M50 90S6 62 6 32C6 16 18 8 30 8c9 0 16 5 20 12 4-7 11-12 20-12 12 0 24 8 24 24 0 30-44 58-44 58z"/>',rect:'<rect x="4" y="24" width="92" height="52" rx="6"/>',oval:'<ellipse cx="50" cy="50" rx="46" ry="30"/>',hex:'<path d="M27 8h46l23 42-23 42H27L4 50z"/>',diamond:'<path d="M50 4 94 50 50 96 6 50z"/>',moon:'<path d="M62 6a44 44 0 1 0 30 70A36 36 0 0 1 62 6z"/>',cross:'<path d="M36 6h28v30h30v28H64v30H36V64H6V36h30z"/>'};
 const SHAPE_SIM=[["circle","oval"],["square","rect"],["square","diamond"],["hex","circle"],["star","cross"]];
 const PALETTE=["#e63946","#ff8c1a","#ffd60a","#2bb34a","#1e6bff","#8e44dd","#ff7eb6","#14b8a6","#8b5a2b","#2b2f77"];
-const PATPOOL=["🍎","🍌","⭐","🌙","🔵","🔺","🟩","❤️","🐱","🐶","🌸","⚽","🟨","🍇"];
+const PATPOOL=["🍎","🍌","⭐","🌙","🔵","🔺","🟩","❤️","🐱","🐶","🌸","⚽","🟨","🍇","🐸","🦋","🍓","🚗","🎈","🐟","🌻","🍉","🐝","🟣","🔶","💎","🍄","🐧","🚀","🍪"];
 const TRACE=["M100 280 L900 280","M100 400 Q500 120 900 400","M80 280 C230 100 330 100 480 280 S730 460 900 280","M80 380 L260 180 L440 380 L620 180 L800 380 L920 220","M200 110 L200 360 Q200 480 500 480 Q800 480 800 360 L800 110","M530 72 A210 210 0 1 1 470 72","M700 100 C380 50 300 210 450 270 S700 360 620 450 S330 520 290 460","M330 170 C330 50 680 50 680 200 C680 320 330 400 300 480 L720 480","M320 110 L660 110 L470 270 C720 260 730 480 500 480 C400 480 330 450 300 410","M90 300 L170 170 L250 400 L330 170 L410 400 L490 170 L570 400 L650 170 L730 400 L810 170 L910 300"];
 const SOURCES=[
  ["«Ilk qadam» maktabgacha ta'lim muassasasining Davlat o'quv dasturi (2018)","https://www.unicef.org/uzbekistan/media/3771/file/"],
@@ -73,4 +76,4 @@ const SHOP=[
  {id:"bg_sky",ic:"🌤️",slot:"bg",p:15,bg:"linear-gradient(135deg,#7dd3fc,#c4b5fd)"},{id:"bg_sun",ic:"🌅",slot:"bg",p:25,bg:"linear-gradient(135deg,#fde047,#fb7185)"},{id:"bg_rain",ic:"🌈",slot:"bg",p:40,bg:"conic-gradient(#f87171,#fbbf24,#a3e635,#38bdf8,#a78bfa,#f87171)"},{id:"bg_space",ic:"🌌",slot:"bg",p:50,bg:"radial-gradient(circle at 30% 30%,#a78bfa,#1e1b4b)"}];
 const SHOPBY=Object.fromEntries(SHOP.map(x=>[x.id,x]));
 const WEEK_STICKERS=["🏆","🎖️","🥇","🌠","🦚","🐬","🍀","🎠"];
-const PUZ_SCENES=[["☀️","🏠","🌳","🌷"],["☁️","🐘","🌴","🦒"],["🌙","🚀","⭐","🪐"],["🌊","🐟","🐙","🐠"],["🌈","🦄","🌸","🦋"],["❄️","⛄","🌲","🐧"]];
+const PUZ_SCENES=[["☀️","🏠","🌳","🌷"],["☁️","🐘","🌴","🦒"],["🌙","🚀","⭐","🪐"],["🌊","🐟","🐙","🐠"],["🌈","🦄","🌸","🦋"],["❄️","⛄","🌲","🐧"],["🌋","🦖","🌴","🌿"],["🏰","👑","🐉","⭐"],["🚜","🐄","🌾","🏡"],["🎪","🤹","🎈","🍿"],["🏝️","🐢","🦀","🐚"],["🌻","🐝","🌼","🦋"],["🚂","🌉","⛰️","☁️"],["🍰","🎂","🎁","🎉"]];

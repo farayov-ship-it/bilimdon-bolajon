@@ -146,3 +146,9 @@ Shundan keyin ilova bosh ekranda belgi bo'lib turadi va internetsiz ishlaydi. So
 - O'zbekcha (503) va qoraqalpoqcha (503): Navoiy TTS, «warm» (iliq) uslub — «happy» uslubidagi ortiqcha kulgi olib tashlandi; Whisper'da kulgi aniqlansa urinish rad etiladi.
 - Ruscha (494/503) va inglizcha (482/498): Chatterbox Multilingual, exaggeration 0.7 — jonliroq, g'amginlik yo'q. Yasalmagan bir nechta qisqa so'z eskisicha qoldi.
 - Skriptlar: `mahalliy-ovoz/2_ovoz_yasash.bat` (ru/en), `4_navoiy_sokin.bat` (uz/kaa). Windows + NVIDIA, Python 3.13, torch cu128.
+
+## v11 — ko'proq kontent va 8 ta yangi o'yin
+- **Takrorlanish kamaytirildi**: har bir o'yinda yaqinda chiqqan rasm/so'z qayta tanlanmaydi (bola bo'yicha eslab qolinadi); bosqichda bir xil o'yin ketma-ket kelmaydi; o'yin turi kam orolda boshqa orollardan takrorlash topshiriqlari qo'shiladi; 3-topshiriqdan keyin diktor qisqa gapiradi.
+- **Lug'at 98 → 174 so'z**: kiyimlar, qushlar, hasharotlar, dengiz jonivorlari, ovqatlar, buyumlar, sabzavot-mevalar, transport, tabiat, yovvoyi va uy hayvonlari.
+- **Yangi o'yinlar**: Suzadi/cho'kadi, Magnit, Kun va tun, Tirik/jonsiz, Rang aralashtirish (Ajoyib olam); Do'kon — ro'yxatni eslab xarid qilish (Diqqat); Rasmli sudoku 3×3/4×4 (Mantiq); Kun tartibi — choy damlash, buterbrod, gul o'stirish, bog'chaga tayyorlanish (Sog'lom).
+- To'plamlar kengaytirildi: bog'liqlik juftlari 16 → 39, hikoya ketma-ketligi 11 → 23, naqsh rasmlari 14 → 30, jumboq sahnalari 6 → 14, xavfli/xavfsiz, foydali ovqat, yashash joylari, transport, fasl buyumlari.

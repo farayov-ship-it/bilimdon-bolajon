@@ -52,8 +52,8 @@ function ikatSVG(i){const[a,b]=IKAT[i];return `<svg class="art ikat" viewBox="0 
 
 /* ================= SOG'LOM ================= */
 const HYG={hands:{key:"i_hyg_hands",st:["🚰","🧼","👐","💦","🧻"]},teeth:{key:"i_hyg_teeth",st:["🪥","🦷","🚰","😁"]},bed:{key:"i_hyg_bed",st:["🛁","🪥","📖","😴"]}};
-const DANG={no:["🔥","🔪","🔌","💊","✂️","🧪","🪒"],ok:["🧸","⚽","📚","🖍️","🧩","🎈","🪀","🥁"]};
-const FOOD={good:["🍌","🥦","🥛","🍐","🥒","🍇","🥚","🍞","🍊","🍎","🥕"],sweet:["🍩","🍫","🥤","🍰","🧁","🍦","🍪","🍬","🍭"]};
+const DANG={no:["🔥","🔪","🔌","💊","✂️","🧪","🪒","🧯","🪓","🕯️","💉"],ok:["🧸","⚽","📚","🖍️","🧩","🎈","🪀","🥁","🪁","🧦","🎨","🛝"]};
+const FOOD={good:["🍌","🥦","🥛","🍐","🥒","🍇","🥚","🍞","🍊","🍎","🥕","🍚","🧀","🍲","🥝","🍅","🐟"],sweet:["🍩","🍫","🥤","🍰","🧁","🍦","🍪","🍬","🍭","🍮","🥧"]};
 function mixItems(pools,n,excl=[]){const per=pools.map(p=>shuffle(p.filter(x=>!excl.includes(x))));const out=[];let j=0;while(out.length<n&&per.some(p=>p.length)){const p=per[j%per.length];if(p.length)out.push(p.pop());j++}return shuffle(out)}
 
 /* ketma-ketlikni tartib bilan bosish */
@@ -175,4 +175,45 @@ coins(ctx){const vals=ctx.d<=3?[1]:ctx.d<=6?[1,2]:[1,2,5];const N=ctx.d<=3?rint(
  const btns=vals.map(v=>{const b=h(`<button class="coin c${v}"><b>${v}</b></button>`);b.onclick=()=>{if(!ctx.alive())return;SFX.tap();sum+=v;tray.insertAdjacentHTML("beforeend",`<i class="coin sm c${v}"><b>${v}</b></i>`);
    if(sum===N){ctx.done(err===0?1:err===1?.6:.3,{err},tray)}else if(sum>N){err++;ctx.wrong(tray);speak(["i_coins_over"],{queue:true});setTimeout(()=>{if(ctx.alive()){sum=0;tray.innerHTML=""}},700)}};r.appendChild(b);return b});
  ctx.setHint(()=>coachTap(btns[0]))}
+});
+
+/* ================= v11: tajribalar, do'kon, sudoku, kun tartibi ================= */
+const SCI={
+ float:{key:"i_float",bins:[["up","🦆",["🪵","⚽"]],["down","⚓",["🪨","🔑"]]],yes:["🪵","🍃","⚽","🎈","🧽","🍎","🪶","🛶","🦆","🏐"],no:["🪨","🔑","⚓","🔨","🥄","💍","🔩","🧱"]},
+ magnet:{key:"i_magnet",bins:[["up","🧲",["📎","🔩"]],["down","🚫",["🧸","📖"]]],yes:["📎","🔩","🔑","🥄","✂️","🧷","⛓️","🪛"],no:["🧸","📖","🍎","🪵","🎈","🧦","🥛","🪶","🧽","🍃"]},
+ daynight:{key:"i_daynight",bins:[["up","☀️",["🌞","🏫"]],["down","🌙",["🦉","⭐"]]],yes:["🌞","🏫","🌻","🐓","🏖️","🌈","🦋","🕶️"],no:["🦉","⭐","🌙","🦇","🛌","🌃","🌌","🔦"]},
+ alive:{key:"i_alive",bins:[["up","💚",["🐶","🌳"]],["down","🪨",["🚗","🧸"]]],yes:["🐶","🌳","🐦","🐟","🌸","🐝","👶","🐢","🌵","🐞"],no:["🪨","🚗","🧸","📚","⚽","🏠","💡","🥄","✏️","🎈"]}};
+function sciTask(id){return ctx=>{const S=SCI[id];const n=[3,3,4,4,4,5,5,6,6,6][ctx.d-1];const ex=S.bins.flatMap(b=>b[2]);const items=mixItems([S.yes,S.no],n,ctx.d>=3?ex:[]);
+ binSort(ctx,{intro:S.key,bins:S.bins,items,binOf:x=>S.yes.includes(x)?"up":"down",showEx:ctx.d<=6})}}
+const MIX=[["red","yellow","orange"],["blue","yellow","green"],["red","blue","purple"],["red","white","pink"]];
+const ROUT={rt_plant:["🕳️","🌰","💧","🌱","🌻"],rt_dress:["🧦","👟","🎒","🏫"],rt_tea:["🚰","🔥","🫖","🍵"],rt_sand:["🍞","🧈","🧀","🥪"]};
+Object.assign(TASKS,{
+float:sciTask("float"),magnet:sciTask("magnet"),daynight:sciTask("daynight"),alive:sciTask("alive"),
+colormix(ctx){const m=pick(MIX);const [a,b,c]=m;const pool=["red","yellow","blue","green","orange","purple","pink","white"];const k=nopt(ctx,ctx.d<=3?3:4);
+ const items=shuffle([c,...sample(pool.filter(x=>x!==c),k-1)]);
+ ctx.prompt(["i_mix","col_"+a,"col_"+b],`<span class="mixeq">${cdot(COL[a])}<b>+</b>${cdot(COL[b])}<b>=</b><i class="cdot q">?</i></span>`);
+ const r=row();ctx.stage.appendChild(r);
+ choice(ctx,{items,cls:"opt cbtn",parent:r,render:x=>cdot(COL[x]),isRight:x=>x===c,after:x=>{speak(["col_"+x],{queue:true});const q=$("bub")&&$("bub").querySelector(".cdot.q");if(q&&x===c){q.style.background=COL[c][1];q.textContent="";q.classList.remove("q")}}})},
+routine(ctx){const ks=Object.keys(ROUT);const key=ctx.d<=3?pick(["rt_tea","rt_sand"]):pick(ks);const st=ROUT[key];seqTap(ctx,{key,steps:ctx.d<=2?st.slice(-3):st})},
+shop(ctx){const n=ctx.d<=2?2:ctx.d<=5?3:ctx.d<=8?4:5;const pool=LEX.filter(w=>["meva","sabzavot","ovqat"].includes(w[2])).map(w=>w[0]);const want=sample(pool,n);
+ const extra=sample(pool.filter(x=>!want.includes(x)),Math.min(8,n+2+(ctx.d>5?2:0)));let got=0,err=0;
+ const memo=h(`<div class="shoplist">${want.map(x=>`<span>${LX[x].e}</span>`).join("")}</div>`);ctx.stage.appendChild(memo);
+ ctx.prompt(["i_shop",...want.map(x=>"w_"+x)],"📝");
+ const showMs=1800+n*900;
+ SPEAKING.then(()=>wait(showMs)).then(()=>{if(!ctx.alive())return;memo.classList.add("gone");setTimeout(()=>memo.remove(),400);
+  const bask=h(`<div class="tray shopbask">🧺</div>`),r=row("shelf");ctx.stage.appendChild(bask);ctx.stage.appendChild(r);speak(["i_shop2"]);
+  const btns=shuffle(want.concat(extra)).map(x=>{const b=h(`<button class="opt emo">${LX[x].e}</button>`);b.onclick=()=>{if(!ctx.alive()||b.disabled)return;
+   if(want.includes(x)){b.disabled=true;b.classList.add("used");SFX.ok();bask.insertAdjacentHTML("beforeend",`<i class="sitm">${LX[x].e}</i>`);got++;if(got>=n)ctx.done(err===0?1:err===1?.6:err<=3?.3:0,{err},bask)}
+   else{err++;ctx.wrong(b)}};r.appendChild(b);return b});
+  ctx.setHint(()=>{const b=btns.find(b=>!b.disabled&&want.includes(LEX.find(w=>w[1]===b.textContent)?.[0]));b&&coachTap(b)})})},
+sudoku(ctx){const N=ctx.d<=4?3:4;const sym=sample(["🍎","🍌","🍇","🍓","⭐","🌙","🐱","🐶","🌸","⚽"],N);
+ let base=[...Array(N)].map((_,i)=>[...Array(N)].map((_,j)=>(i+j)%N));base=shuffle(base);const cp=shuffle([...Array(N).keys()]);base=base.map(r=>cp.map(c=>r[c]));
+ const blanks=ctx.d<=3?1:ctx.d<=6?2:3;const rr=sample([...Array(N).keys()],blanks),cc=sample([...Array(N).keys()],blanks);const cells=rr.map((r,i)=>r*N+cc[i]);let cur=0,err=0;
+ ctx.prompt(["i_sudoku"],"");const g=h(`<div class="sdk n${N}">${base.flat().map((v,i)=>`<div class="sc ${cells.includes(i)?"blank":""}" data-i="${i}">${cells.includes(i)?"":sym[v]}</div>`).join("")}</div>`);ctx.stage.appendChild(g);
+ const r=row();ctx.stage.appendChild(r);
+ const mark=()=>{g.querySelectorAll(".sc").forEach(c=>c.classList.toggle("on",+c.dataset.i===cells[cur]))};mark();
+ const opts=sym.map((s,v)=>{const b=h(`<button class="opt emo">${s}</button>`);b.onclick=()=>{if(!ctx.alive())return;const ci=cells[cur];const ok=base.flat()[ci]===v;
+   if(ok){SFX.ok();const c=g.querySelector(`[data-i="${ci}"]`);c.textContent=s;c.classList.remove("blank","on");c.classList.add("got");cur++;if(cur>=cells.length)ctx.done(err===0?1:err===1?.6:.3,{err},g);else mark()}
+   else{err++;ctx.wrong(b)}};r.appendChild(b);return b});
+ ctx.setHint(()=>{const ci=cells[cur];coachTap(opts[base.flat()[ci]])})}
 });

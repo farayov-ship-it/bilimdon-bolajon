@@ -17,7 +17,7 @@ const dotsHTML=(n,col)=>{if(n<=6)return DICE[n].map(([x,y])=>`<i style="left:${1
  return shuffle([...Array(12).keys()]).slice(0,n).map(c=>`<i style="left:${8+(c%4)*22+rnd(6)}%;top:${10+Math.floor(c/4)*28+rnd(8)}%;background:${col}"></i>`).join("")};
 const LI3=()=>LIX(klang());
 const word=id=>LX[id].w[LI3()];
-const EASYCATS=["meva","uy","yovvoyi","transport","tabiat","buyum","ovqat","tana"];
+const EASYCATS=["meva","uy","yovvoyi","transport","tabiat","buyum","ovqat","tana","kiyim","qush","sabzavot","hasharot"];
 function sylCount(id){const lang=klang(),w=word(id);if(lang==="en")return LX[id].syl;const re=lang==="ru"?/[аеёиоуыэюя]/gi:lang==="kaa"?/[aáeiıoóuú]/gi:/[aeiou]/gi;return (w.match(re)||[]).length}
 function firstLetter(id){const lang=klang(),w=word(id).toLowerCase();if(lang==="en"&&["eye","owl"].includes(id))return null;
  const al=ALPH[lang].slice().sort((a,b)=>b[1].length-a[1].length);const f=al.find(a=>w.startsWith(a[1]));

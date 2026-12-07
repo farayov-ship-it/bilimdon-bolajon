@@ -10,16 +10,16 @@ const SOUNDS=["cat","dog","cow","sheep","rooster","duck","frog","bee","owl","hor
 const SORTSETS={
  fv:{key:"i_sort_fv",bins:[["meva","🧺",["apple","pear"]],["sabzavot","🪴",["carrot","tomato"]]],of:id=>LX[id].c==="meva"&&id!=="melon"?"meva":LX[id].c==="sabzavot"?"sabzavot":null},
  aw:{key:"i_sort_aw",bins:[["uy","🏡",["cow","hen"]],["yovvoyi","🌲",["lion","bear"]]],of:id=>id==="frog"||id==="turtle"?null:LX[id].c==="uy"?"uy":LX[id].c==="yovvoyi"?"yovvoyi":null},
- tr:{key:"i_sort_tr",bins:[["yer","🛣️",["car"]],["suv","🌊",["ship"]],["osmon","☁️",["plane"]]],of:id=>({car:"yer",bus:"yer",train:"yer",bike:"yer",ship:"suv",boat:"suv",plane:"osmon",helicopter:"osmon",rocket:"osmon"})[id]||null}};
+ tr:{key:"i_sort_tr",bins:[["yer","🛣️",["car"]],["suv","🌊",["ship"]],["osmon","☁️",["plane"]]],of:id=>({car:"yer",bus:"yer",train:"yer",bike:"yer",tractor:"yer",taxi:"yer",scooter:"yer",metro:"yer",ship:"suv",boat:"suv",plane:"osmon",helicopter:"osmon",rocket:"osmon",kite:"osmon"})[id]||null}};
 const HABITAT={bins:[["ferma","🏡"],["orman","🌲"],["dengiz","🌊"],["issiq","🌴"]],
  of:{cow:"ferma",horse:"ferma",sheep:"ferma",hen:"ferma",goat:"ferma",duck:"ferma",rooster:"ferma",camel:"ferma",
   bear:"orman",fox:"orman",wolf:"orman",deer:"orman",hedgehog:"orman",rabbit:"orman",owl:"orman",
   fish:"dengiz",whale:"dengiz",dolphin:"dengiz",octopus:"dengiz",crab:"dengiz",
-  lion:"issiq",elephant:"issiq",zebra:"issiq",giraffe:"issiq",monkey:"issiq"}};
-const SEAS={winter:{bg:"linear-gradient(180deg,#bfdbfe,#f8fafc)",sc:["❄️","⛄","🌲"],it:["🛷","🧤","⛸️","🎿"]},
- spring:{bg:"linear-gradient(180deg,#bbf7d0,#fef9c3)",sc:["🌷","🌱","🐣"],it:["🌸","🐝","🦋","🌈"]},
- summer:{bg:"linear-gradient(180deg,#7dd3fc,#fde68a)",sc:["☀️","🌻","🏖️"],it:["🍉","🏊","🍦","🩳"]},
- autumn:{bg:"linear-gradient(180deg,#fed7aa,#fde68a)",sc:["🍂","🍁","🌧️"],it:["🍄","🍇","☂️","🎒"]}};
+  lion:"issiq",elephant:"issiq",zebra:"issiq",giraffe:"issiq",monkey:"issiq",donkey:"ferma",turkey:"ferma",squirrel:"orman",snail:"orman",shark:"dengiz",seal:"dengiz",kangaroo:"issiq",crocodile:"issiq",hippo:"issiq",rhino:"issiq",parrot:"issiq",flamingo:"issiq"}};
+const SEAS={winter:{bg:"linear-gradient(180deg,#bfdbfe,#f8fafc)",sc:["❄️","⛄","🌲"],it:["🛷","🧤","⛸️","🎿","🧣","🥶"]},
+ spring:{bg:"linear-gradient(180deg,#bbf7d0,#fef9c3)",sc:["🌷","🌱","🐣"],it:["🌸","🐝","🦋","🌈","🌷","🐣"]},
+ summer:{bg:"linear-gradient(180deg,#7dd3fc,#fde68a)",sc:["☀️","🌻","🏖️"],it:["🍉","🏊","🍦","🩳","🏖️","🕶️"]},
+ autumn:{bg:"linear-gradient(180deg,#fed7aa,#fde68a)",sc:["🍂","🍁","🌧️"],it:["🍄","🍇","☂️","🎒","🍂","🎃"]}};
 const JOBS=[["doctor","🧑‍⚕️",["🩺","💉","💊"]],["fire","🧑‍🚒",["🚒","🧯"]],["cook","🧑‍🍳",["🍳","🥘"]],["farmer","🧑‍🌾",["🚜","🌾"]],["teacher","🧑‍🏫",["📚","🏫"]],
  ["builder","👷",["🧱","🏗️"]],["police","👮",["🚓","🚨"]],["pilot","🧑‍✈️",["✈️","🛫"]],["artist","🧑‍🎨",["🎨","🖌️"]]];
 const cdot=c=>`<i class="cdot ${c[0]==="white"?"wh":""}" style="background:${c[1]}"></i>`;
