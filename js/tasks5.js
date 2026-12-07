@@ -171,7 +171,7 @@ clock(ctx){const k=nopt(ctx,ctx.d<=3?2:3);const half=ctx.d>=5;const mk=()=>[rint
  if(ctx.d>=7){ctx.prompt(["i_clock_rd"],"");ctx.stage.appendChild(h(`<div class="clkbig">${clockSVG(...tgt)}</div>`));ctx.stage.appendChild(r);return choice(ctx,{items:opts,cls:"opt wordopt",parent:r,render:x=>`<b>${dig(x)}</b>`,isRight:same})}
  ctx.prompt(tgt[1]?["i_clock"]:["n_"+tgt[0],"i_clock"],`<b class="bignum">${dig(tgt)}</b>`);ctx.stage.appendChild(r);choice(ctx,{items:opts,cls:"opt artopt",parent:r,render:x=>clockSVG(...x),isRight:same})},
 coins(ctx){const vals=ctx.d<=3?[1]:ctx.d<=6?[1,2]:[1,2,5];const N=ctx.d<=3?rint(2,5):ctx.d<=6?rint(3,8):rint(5,10);const item=pick(["🍦","🍎","🎈","🧸","🍭","🥤"]);let sum=0,err=0;
- ctx.prompt(["n_"+N,"i_coins"],`<span class="tag">${item}<b>${N}</b></span>`);const tray=h(`<div class="tray"></div>`),r=row("coins");ctx.stage.appendChild(tray);ctx.stage.appendChild(r);
+ ctx.prompt(["n_"+N,"i_coins"],`<span class="tag">${item}<b>${N}</b>${ctx.d<=4?`<span class="pips">${"<i></i>".repeat(N)}</span>`:""}</span>`);const tray=h(`<div class="tray"></div>`),r=row("coins");ctx.stage.appendChild(tray);ctx.stage.appendChild(r);
  const btns=vals.map(v=>{const b=h(`<button class="coin c${v}"><b>${v}</b></button>`);b.onclick=()=>{if(!ctx.alive())return;SFX.tap();sum+=v;tray.insertAdjacentHTML("beforeend",`<i class="coin sm c${v}"><b>${v}</b></i>`);
    if(sum===N){ctx.done(err===0?1:err===1?.6:.3,{err},tray)}else if(sum>N){err++;ctx.wrong(tray);speak(["i_coins_over"],{queue:true});setTimeout(()=>{if(ctx.alive()){sum=0;tray.innerHTML=""}},700)}};r.appendChild(b);return b});
  ctx.setHint(()=>coachTap(btns[0]))}

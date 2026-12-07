@@ -4,7 +4,7 @@ const nopt=(ctx,base)=>clamp(base,2,ctx.A.opt);
 function choice(ctx,{items,render,isRight,cls="opt",parent,after,voice}){
  parent=parent||ctx.stage;let tries=0,fin=false,busy=false;
  const btns=items.map(it=>{const b=h(`<button class="${cls}"></button>`);b.innerHTML=render(it);
-  b.onclick=async()=>{if(fin||busy||!ctx.alive())return;
+  b.onclick=async()=>{if(fin||busy||!ctx.alive()||b.classList.contains("no"))return;
    if(voice){busy=true;speak([voice(it)]);await wait(650);busy=false;if(!ctx.alive())return}
    if(isRight(it)){fin=true;b.classList.add("yes");if(after)after(it,b);ctx.done(tries===0?1:tries===1?.4:0,null,b)}
    else{tries++;ctx.wrong(b);b.classList.add("no");if(tries>=2&&DB.set.hints){const r=btns[items.findIndex(isRight)];r&&r.classList.add("hint")}}};

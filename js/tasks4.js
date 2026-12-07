@@ -28,6 +28,7 @@ const scard=(s,small)=>`<div class="scard ${small?"sm":""}" style="background:${
 /* umumiy «qutiga sol» mexanikasi: buyumlar birma-bir chiqadi, bola to'g'ri qutini bosadi */
 const EM=x=>LX[x]?LX[x].e:x,SAYW=x=>LX[x]?["w_"+x]:[];
 function binSort(ctx,{intro,bins,items,binOf,showEx}){
+ {const ic=new Set(bins.map(b=>b[1]));const keep=items.filter(x=>!ic.has(EM(x)));if(keep.length>=2)items=keep}
  let i=0,err=0,errHere=0,busy=false;
  const card=h(`<div class="sitem"><span></span></div>`),r=row("bins");ctx.stage.appendChild(card);ctx.stage.appendChild(r);
  const bel=bins.map(([id,ic,ex])=>{const b=h(`<button class="bin" data-b="${id}"><span class="bic">${ic}</span>${showEx&&ex?`<span class="bex">${ex.map(EM).join("")}</span>`:""}<span class="bin-in"></span></button>`);r.appendChild(b);return b});

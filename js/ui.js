@@ -37,7 +37,7 @@ SCREENS.splash=v=>{
  v.querySelectorAll(".lng").forEach(b=>b.onclick=()=>{setUI(+b.dataset.i);unlockAudio();go("splash");speak(["m_welcome"],LANGS[UIL].id)});
  $("spGo").onclick=()=>{unlockAudio();SFX.chest();if(!DB.kids.length)go("adult",{tab:"form",first:true});else go("profiles")}};
 SCREENS.profiles=v=>{
- v.innerHTML=`<div class="sky prof">${hills()}<header class="hud"><div class="ttl">👆 ${kt(t("who"))}</div><button class="ibtn" id="fsB" aria-label="Fullscreen">${ICON.full}</button><button class="ibtn" id="adB" aria-label="${t("grownups")}">${ICON.lock}</button></header>
+ v.innerHTML=`<div class="sky prof">${hills()}<header class="hud"><div class="ttl"> ${kt(t("who"))}</div><button class="ibtn" id="fsB" aria-label="Fullscreen">${ICON.full}</button><button class="ibtn" id="adB" aria-label="${t("grownups")}">${ICON.lock}</button></header>
  <div class="kids">${DB.kids.map(k=>`<button class="kidb" data-id="${k.id}">${avatarHTML(k,110)}<b>${esc(k.name)}</b><small>⭐ ${bal(k)}</small></button>`).join("")}
  <button class="kidb add" id="addK"><span class="av plus" style="--s:110px">＋</span><b class="kt">${t("newkid")}</b><small>🔒</small></button></div></div>`;
  v.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{unlockAudio();SFX.tap();DB.cur=b.dataset.id;save();const k=kid();pack(k.lang);touchDay(k);if(!k.placed)startPlacement();else go("map")});
@@ -59,7 +59,7 @@ const totalStages=k=>islList(k).reduce((a,id)=>a+landProg(k,id)[0],0);
 function suggestDom(k){const sc=kidDoms(k).map(d=>{const s=domStat(k,d.id);return[d.id,s.n<6?-10+s.n:s.diff]});sc.sort((a,b)=>a[1]-b[1]);return sc[0][0]}
 SCREENS.map=v=>{const k=kid();if(!k)return go("profiles");if(isNight()&&!(DB.nightOk&&Date.now()-DB.nightOk<600000))return go("night");touchDay(k);pack(k.lang);const wide=innerWidth>=innerHeight*0.95;const A=AB(k);
  const order=["son","olam","soglom","nutq","diqqat","mantiq","hislar","motor","meros","maktab","ertak","ijod"].filter(id=>id==="ertak"||id==="ijod"||islList(k).includes(id));
- const POS={r:wide?88:84,p:{}};order.forEach((id,i)=>{if(wide){const r=Math.floor(i/4),c=r%2?3-i%4:i%4;POS.p[id]=[130+c*240,170+r*290+[20,-35,25,-20][(i+r)%4]]}else{POS.p[id]=[i%2?440:160,170+i*125]}});
+ const POS={r:wide?88:84,p:{}};const NC=wide&&innerHeight<560?6:4;order.forEach((id,i)=>{if(wide){const r=Math.floor(i/NC),c=r%2?NC-1-i%NC:i%NC;POS.p[id]=[130+c*240,170+r*(NC>4?260:290)+[20,-35,25,-20][(i+r)%4]]}else{POS.p[id]=[i%2?440:160,170+i*125]}});
  const sug=guideIsland(k),R=POS.r;
  const route=order.map(id=>POS.p[id]).map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" ");
  const isl=DOMAINS.filter(D=>POS.p[D.id]).map((D,i)=>{const[x,y]=POS.p[D.id];const[done,st]=landProg(k,D.id);const nm=landName(D.id);const w=150;const open=islandOpen(k,D.id);
@@ -79,7 +79,7 @@ SCREENS.map=v=>{const k=kid();if(!k)return go("profiles");if(isNight()&&!(DB.nig
   <button class="daily ${dailyDone?"done":""} ${totalStages(k)>=1||DB.set.unlockAll?"":"lockd"}" id="dayB"><span class="dic">${dailyDone?"✅":"🗺️"}</span><span class="kt"><b>${t("daily")}</b><small>${dailyDone?t("dailyDone"):t("dailySub")}</small></span></button>
   ${missionHTML(k)}<div class="mzk" id="mzk">${mascot("idle")}<div class="mbub kt">${esc(vtext("m_map"))}</div></div>${petHTML(k)}</div>`;
  {const xs=Object.values(POS.p).map(p=>p[0]),ys=Object.values(POS.p).map(p=>p[1]);const bb={x:Math.min(...xs)-R*1.3,y:Math.min(...ys)-R*1.05};bb.w=Math.max(...xs)+R*1.3-bb.x;bb.h=Math.max(...ys)+R*1.6-bb.y;
-  const sv=v.querySelector(".world"),r=sv.getBoundingClientRect();const top=80,bot=wide?90:150,sc=Math.min(r.width/bb.w,(r.height-top-bot)/bb.h);const vw=r.width/sc,vh=r.height/sc;
+  const sv=v.querySelector(".world"),r=sv.getBoundingClientRect();const short=innerHeight<560,top=short?62:80,bot=wide?(short?64:90):150,sc=Math.min(r.width/bb.w,(r.height-top-bot)/bb.h);const vw=r.width/sc,vh=r.height/sc;
   sv.setAttribute("viewBox",`${bb.x+bb.w/2-vw/2} ${bb.y-top/sc-((r.height-top-bot)/sc-bb.h)/2} ${vw} ${vh}`)}
  const guideEl=()=>document.querySelector(".ov")?null:v.querySelector(`.isl[data-d="${sug}"] .lic`);
  const nope=el=>{SFX.bad();el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),450);speak(["m_locked"]);setTimeout(()=>{const g=guideEl();g&&coachTap(g,1)},500)};
