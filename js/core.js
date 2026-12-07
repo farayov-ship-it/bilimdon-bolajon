@@ -77,25 +77,44 @@ function actFor(k,dom){const m=ageMo(k);return SKILLS.filter(s=>s.act&&(!dom||s.
 
 /* ---------- ovoz ---------- */
 let AC=null;
+/* v13: yumshoq, bolalarbop tovush dvigateli — umumiy shina (kompressor + iliq reverb),
+   marimba/qo'ng'iroqcha/pufak/qarsak ovozlari sintez qilinadi (fayl va mualliflik huquqisiz) */
+let SBUS=null,NBUF=null;
+function sbus(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume().catch(()=>{});if(SBUS)return SBUS;
+ const c=AC,inp=c.createGain(),lp=c.createBiquadFilter(),comp=c.createDynamicsCompressor(),dry=c.createGain(),wet=c.createGain(),cv=c.createConvolver();
+ lp.type="lowpass";lp.frequency.value=7500;comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.004;comp.release.value=.2;
+ const n=Math.floor(c.sampleRate*1.1),ir=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3.4)*(i<c.sampleRate*.012?i/(c.sampleRate*.012):1)}
+ cv.buffer=ir;dry.gain.value=.9;wet.gain.value=.2;inp.connect(lp);lp.connect(dry);lp.connect(cv);cv.connect(wet);dry.connect(comp);wet.connect(comp);comp.connect(c.destination);return SBUS=inp}
+function noiseBuf(){if(NBUF)return NBUF;const c=AC,n=c.sampleRate;NBUF=c.createBuffer(1,n,n);const d=NBUF.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return NBUF}
+const sOK=()=>DB.set.snd&&!(typeof document!=="undefined"&&document.hidden);
 function tone(f,d,t=0,type="sine",v=.18){
- if(!DB.set.snd)return;
- try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
- const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);
- g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.015);g.gain.exponentialRampToValueAtTime(.001,s+d);
- o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}
+ if(!sOK())return;
+ try{const out=sbus(),c=AC,o=c.createOscillator(),g=c.createGain(),s=c.currentTime+t;let last=o;o.type=type;o.frequency.setValueAtTime(f,s);
+  if(type==="square"||type==="sawtooth"){const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=Math.min(2400,f*4);o.connect(lp);last=lp;v*=.6}
+  g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.001,s+d);
+  last.connect(g);g.connect(out);o.start(s);o.stop(s+d+.05)}catch(e){}
 }
-function slide(f1,f2,d,t=0,type="sine",v=.15){if(!DB.set.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=type;o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+function slide(f1,f2,d,t=0,type="sine",v=.15){if(!sOK())return;try{const out=sbus(),c=AC,o=c.createOscillator(),g=c.createGain(),s=c.currentTime+t;o.type=type;o.frequency.setValueAtTime(f1,s);o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(out);o.start(s);o.stop(s+d+.05)}catch(e){}}
+/* marimba: asosiy ton + tez so'nuvchi 4x obertondan iborat yog'och zarb */
+function mar(f,t=0,v=.2,d=.55){if(!sOK())return;try{const out=sbus(),c=AC,s=c.currentTime+t;[[1,v,d],[3.98,v*.35,d*.16],[9.8,v*.08,d*.06]].forEach(([m,a,dd])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(a,s+.004);g.gain.exponentialRampToValueAtTime(.0008,s+dd);o.connect(g);g.connect(out);o.start(s);o.stop(s+dd+.05)})}catch(e){}}
+/* qo'ng'iroqcha (glokenshpil): noharmonik obertonlar */
+function bell(f,t=0,v=.12,d=1.1){if(!sOK())return;try{const out=sbus(),c=AC,s=c.currentTime+t;[[1,v,d],[2.76,v*.4,d*.5],[5.4,v*.18,d*.25],[8.93,v*.08,d*.15]].forEach(([m,a,dd])=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(a,s+.003);g.gain.exponentialRampToValueAtTime(.0008,s+dd);o.connect(g);g.connect(out);o.start(s);o.stop(s+dd+.05)})}catch(e){}}
+function nz(t,d,v,type,f1,f2=f1,q=1){if(!sOK())return;try{const out=sbus(),c=AC,s=c.currentTime+t,src=c.createBufferSource(),bq=c.createBiquadFilter(),g=c.createGain();src.buffer=noiseBuf();src.loop=true;bq.type=type;bq.Q.value=q;bq.frequency.setValueAtTime(f1,s);bq.frequency.exponentialRampToValueAtTime(f2,s+d);
+ g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+Math.min(.01,d/4));g.gain.exponentialRampToValueAtTime(.001,s+d);src.connect(bq);bq.connect(g);g.connect(out);src.start(s,Math.random()*.5);src.stop(s+d+.05)}catch(e){}}
+function claps(dur=1.3,dens=34,v=.22){for(let i=0;i<dur*dens;i++){const t=Math.random()*dur,fade=1-t/dur*.7;nz(t,.035,v*fade*(.6+Math.random()*.4),"bandpass",1100+Math.random()*1300,900,1.4)}}
+const NOTE=m=>440*Math.pow(2,(m-69)/12);
 const SFX={
- ok(){[523,659,784,1047].forEach((f,i)=>tone(f,.22,i*.07,"triangle",.16))},
- bad(){tone(300,.18,0,"sine",.13);tone(220,.25,.12,"sine",.12)},
- tap(){tone(900,.06,0,"triangle",.09)},
- pop(){slide(500,1400,.12,0,"sine",.16)},
- star(){tone(1319,.15,0,"triangle",.12);tone(1760,.2,.08,"triangle",.1)},
- whoosh(){slide(300,900,.25,0,"triangle",.08)},
- chest(){[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,.35,i*.09,"triangle",.15))},
- win(){[523,587,659,784,880,1047,1319].forEach((f,i)=>tone(f,.3,i*.1,"triangle",.15))},
- step(i){tone(440*Math.pow(2,i/5),.25,0,"sine",.17)},
- buzz(){tone(140,.25,0,"sawtooth",.06)}
+ ok(){mar(NOTE(72),0,.2);mar(NOTE(76),.08,.2);mar(NOTE(79),.16,.22);bell(NOTE(91),.26,.07);bell(NOTE(96),.34,.05)},
+ bad(){slide(392,300,.16,0,"sine",.1);slide(330,247,.22,.15,"sine",.09);mar(NOTE(55),0,.07,.25)},
+ tap(){mar(NOTE(84),0,.17,.18)},
+ pop(){slide(380,1300,.07,0,"sine",.32);nz(0,.03,.1,"highpass",3000)},
+ star(){bell(NOTE(88),0,.1);bell(NOTE(93),.09,.09);bell(NOTE(100),.18,.05,.7)},
+ whoosh(){nz(0,.32,.45,"bandpass",350,2600,.9)},
+ chest(){[67,72,76,79,84,88].forEach((m,i)=>mar(NOTE(m),i*.08,.18));bell(NOTE(96),.5,.09,1.4);bell(NOTE(100),.6,.07,1.4);nz(.45,.6,.05,"highpass",5000,9000)},
+ win(){[72,76,79,84].forEach((m,i)=>mar(NOTE(m),i*.11,.2));[60,64,67].forEach(m=>mar(NOTE(m),.44,.13,1.2));bell(NOTE(96),.46,.1,1.6);bell(NOTE(91),.56,.06,1.6);claps(1.6,30,.5)},
+ step(i){const P=[0,2,4,7,9,12,14,16,19,21];mar(NOTE(67+P[((i%10)+10)%10]),0,.2,.7)},
+ buzz(){slide(170,95,.22,0,"sine",.22);nz(0,.06,.08,"lowpass",400)},
+ clap(){claps(1.1,32,.5)}
 };
 /* ---------- diktor ovozi: oldindan yozilgan audio + zaxira TTS ---------- */
 const AUD={buf:new Map(),tok:0,src:null,gain:null};
@@ -168,7 +187,7 @@ const say=k=>speak(Array.isArray(k)?k:[k]);
 const REDUCE=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let FX,FC,PARTS=[],FXON=false;
 function fxInit(){FX=$("fx");FC=FX.getContext("2d")}
-function confetti(x,y,n=120,sp=1,shapes){
+function confetti(x,y,n=120,sp=1,shapes){if(document.body&&document.body.classList.contains("lite"))n=Math.ceil(n/3);
  if(REDUCE||!FX)return;FX.width=innerWidth;FX.height=innerHeight;
  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=(3+Math.random()*9)*sp;PARTS.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5*sp,c:pick(PALETTE),r:5+Math.random()*7,l:70+rnd(70),rot:Math.random()*6,st:shapes&&Math.random()<.5})}
  if(!FXON){FXON=true;requestAnimationFrame(fxTick)}
@@ -197,6 +216,9 @@ function mascot(cls=""){return `<svg class="zk ${cls}" viewBox="0 0 120 136" ari
 <path d="M48 88q4 5 8 0M56 98q4 5 8 0M64 88q4 5 8 0M48 106q4 5 8 0M64 106q4 5 8 0" stroke="#9fd7ea" stroke-width="2.4" fill="none" stroke-linecap="round"/>
 <circle cx="42" cy="56" r="17" fill="#fff" stroke="#1f7a99" stroke-width="3"/><circle cx="78" cy="56" r="17" fill="#fff" stroke="#1f7a99" stroke-width="3"/>
 <g class="zk-eye"><circle cx="44" cy="57" r="8" fill="#1d2246"/><circle cx="80" cy="57" r="8" fill="#1d2246"/><circle cx="47" cy="53" r="3" fill="#fff"/><circle cx="83" cy="53" r="3" fill="#fff"/></g>
+<g class="zk-joy" opacity="0"><circle cx="42" cy="56" r="15.5" fill="#fff"/><circle cx="78" cy="56" r="15.5" fill="#fff"/><path d="M32 60 Q42 46 52 60M68 60 Q78 46 88 60" stroke="#1d2246" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<path class="zk-sw" opacity="0" d="M20 34 q-7 12 0 17 q7 -5 0 -17Z" fill="#7cc8ff" stroke="#3b9ae1" stroke-width="1.2"/>
+<g class="zk-th" opacity="0"><circle cx="16" cy="28" r="4" fill="#fff" stroke="#c7d2fe" stroke-width="1.5"/><circle cx="6" cy="14" r="6" fill="#fff" stroke="#c7d2fe" stroke-width="1.5"/><circle cx="-10" cy="-10" r="17" fill="#fff" stroke="#c7d2fe" stroke-width="2"/><text x="-10" y="-3" text-anchor="middle" font-size="22" font-weight="900" fill="#7b5cff" font-family="Nunito,system-ui,sans-serif">?</text></g>
 <g class="zk-lid"><rect x="24" y="38" width="36" height="36" rx="18" fill="#2f97bb"/><rect x="60" y="38" width="36" height="36" rx="18" fill="#2f97bb"/></g>
 <circle cx="30" cy="74" r="6" fill="#ff9fb8" opacity=".7"/><circle cx="90" cy="74" r="6" fill="#ff9fb8" opacity=".7"/>
 <path class="zk-beak" d="M53 68 L67 68 L60 80Z" fill="#ffb703" stroke="#e08e00" stroke-width="1.5" stroke-linejoin="round"/>

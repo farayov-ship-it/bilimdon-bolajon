@@ -121,7 +121,7 @@ SCREENS.play=v=>{const k=kid(),D=RUN.dom?DOM[RUN.dom]:{col:RUN.place?"#7b5cff":"
  if(RUN.intro){const intro=RUN.intro;RUN.intro=null;$("bub").innerHTML=`<span class="bvis">${RUN.place?"🎯":RUN.daily?"🗺️":"✨"}</span><span class="btxt">${esc(intro.map(x=>vtext(x)).join(" "))}</span>`;react("happy");speak(intro).then(()=>{if(RUN&&SCR==="play")nextTask()})}else nextTask()};
 let LASTKEYS=[];
 function setProg(){const p=RUN.i/RUN.skills.length*100;$("tf").style.width=p+"%";$("rn").style.left=`calc(${p}% - 22px)`}
-function react(c){const pp=$("ppet");if(pp){pp.classList.remove("pjump","pwig");void pp.offsetWidth;pp.classList.add(c==="happy"?"pjump":"pwig")}const g=$("gm");if(!g)return;const s=g.querySelector(".zk");s.classList.remove("happy","oops");void s.offsetWidth;s.classList.add(c)}
+function react(c){const pp=$("ppet");if(pp){pp.classList.remove("pjump","pwig");void pp.offsetWidth;pp.classList.add(c==="happy"?"pjump":"pwig")}const g=$("gm");if(!g)return;const s=g.querySelector(".zk");if(!s)return;clearTimeout(react.t);s.classList.remove("happy","oops","think","help","dance");void s.offsetWidth;s.classList.add(c);if(c==="happy"&&typeof burst==="function")burst(g,8);if(c!=="think")react.t=setTimeout(()=>s.classList.remove(c),c==="dance"?2600:1500)}
 function nextTask(){const k=kid();if(!RUN)return;setProg();
  if(RUN.i>=RUN.skills.length)return finishRun();
  if(RUN.daily&&RUN.i===RUN.brkAt&&!RUN.bdone){RUN.bdone=true;return moveBreak(nextTask)}
@@ -139,7 +139,7 @@ function nextTask(){const k=kid();if(!RUN)return;setProg();
   done:(score,meta,el)=>{if(fin)return;fin=true;if(RUN&&RUN.cur)RUN.cur.fin=true;rlog(k,{s,d,ms:Date.now()-t0,e:nErr,...(demo?{demo:1}:{sc:+score.toFixed(2)})});stopCoach();HINT.fn=null;
    if(demo){seen[s]=1;save();SFX.ok();react("happy");praise("👍");if(el)burst(el,24);speak(["a_now"]);SPEAKING.then(()=>wait(500)).then(()=>{if(RUN&&RUN.tok===tok&&SCR==="play")nextTask()});return}
    record(k,s,d,score,Date.now()-t0,meta,RUN.place?1.6:1);RUN.sc.push(score);RUN.i++;
-   if(!RUN.place){RUN.pow=score>=.8?(RUN.pow||0)+1:0;powUpdate(RUN.pow);if(RUN.pow>=3){RUN.pow=0;setTimeout(()=>{superCombo(k);powUpdate(0)},700)}
+   if(!RUN.place){RUN.pow=score>=.8?(RUN.pow||0)+1:0;powUpdate(RUN.pow);if(RUN.pow===2)setTimeout(()=>react("dance"),500);if(RUN.pow>=3){RUN.pow=0;setTimeout(()=>{superCombo(k);powUpdate(0)},700)}
     if(!RUN.bonus&&RUN.i>=1&&RUN.i<RUN.skills.length&&Math.random()<.25){RUN.bonus=1;setTimeout(()=>{if(SCR==="play")giftBalloon(k)},2200)}}
    if(score>=.8){SFX.ok();react("happy");k.stars++;flyStar(el||stage,$("starPill"));setTimeout(()=>{const p=$("starPill");if(p)p.querySelector("b").textContent=bal(k)},700);const f="f_"+rnd(5);praise(pick(["🌟","👏","🎉","😍","💯"]));speak([f],{queue:true});if(el)burst(el,30)}
    else if(score>=.4){react("happy");praise("👍");speak(["f_effort"],{queue:true})}else praise("💪","soft");

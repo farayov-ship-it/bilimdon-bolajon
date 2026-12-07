@@ -23,18 +23,19 @@ const coachDrag=(a,b,loops=3)=>coachRun([cDrag(a,b)],loops);
 const coachPath=(pts,loops=2)=>coachRun([cPath(pts)],loops);
 /* bola ekranga tegsa — qo'l yashiriladi */
 let LASTTOUCH=Date.now();
-document.addEventListener("pointerdown",e=>{LASTTOUCH=Date.now();if(COACH.on&&Date.now()-COACH.last>350)stopCoach()},{capture:true});
+document.addEventListener("pointerdown",e=>{LASTTOUCH=Date.now();const zt=document.querySelector("#gm .zk.think");if(zt)zt.classList.remove("think");if(COACH.on&&Date.now()-COACH.last>350)stopCoach()},{capture:true});
 /* idle-yordam: bola uzoq vaqt hech narsa qilmasa — ovoz takrorlanadi va qo'l ko'rsatadi */
 const HINT={fn:null,ctx:null,lastShow:0};
 setInterval(()=>{const c=HINT.ctx;if(!c||!HINT.fn||!c.alive()||document.querySelector(".ov")||document.body.classList.contains("talking")||COACH.on)return;
  const idle=Date.now()-Math.max(LASTTOUCH,HINT.lastShow),lim=c.demo?4500:(DB.set.hints===false?1e9:9000);
- if(idle>lim){HINT.lastShow=Date.now();(c.demo?Promise.resolve():speak(LASTKEYS)).then(()=>{if(c.alive()&&HINT.fn)HINT.fn()})}},700);
+ if(!c.demo&&idle>5000&&idle<=lim&&typeof react==="function"){const z=document.querySelector("#gm .zk");if(z&&!z.classList.contains("think"))react("think")}
+ if(idle>lim){HINT.lastShow=Date.now();typeof react==="function"&&react("help");(c.demo?Promise.resolve():speak(LASTKEYS)).then(()=>{if(c.alive()&&HINT.fn)HINT.fn()})}},700);
 
 /* ---------- 2. Fon musiqasi (generatsiya — mualliflik huquqisiz, mayin, takrorlanuvchi) ---------- */
 const MUS={on:false,g:null,timer:0,step:0,next:0};
 const musicOn=()=>DB.set.music!==false;
 function musicStart(){if(MUS.on||!musicOn()||!DB.set.snd)return;let c;try{c=actx()}catch(e){return}if(c.state!=="running")return;
- MUS.on=true;MUS.g=c.createGain();MUS.g.gain.value=0;MUS.g.connect(c.destination);MUS.g.gain.linearRampToValueAtTime(.055,c.currentTime+3);
+ MUS.on=true;MUS.g=c.createGain();MUS.g.gain.value=0;MUS.g.connect(sbus());MUS.g.gain.linearRampToValueAtTime(.055,c.currentTime+3);
  const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2200;lp.connect(MUS.g);MUS.lp=lp;MUS.next=c.currentTime+.2;MUS.step=0;
  MUS.timer=setInterval(musicTick,120)}
 function musicStop(){if(!MUS.on)return;MUS.on=false;clearInterval(MUS.timer);try{const c=actx(),g=MUS.g;g.gain.cancelScheduledValues(c.currentTime);g.gain.setValueAtTime(g.gain.value,c.currentTime);g.gain.linearRampToValueAtTime(0,c.currentTime+.6);setTimeout(()=>g.disconnect(),800)}catch(e){}}

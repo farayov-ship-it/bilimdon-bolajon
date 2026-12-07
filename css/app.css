@@ -751,3 +751,36 @@ img.emj{width:1.18em;height:1.18em;vertical-align:-.2em;display:inline-block;obj
 .opt>img.emj:only-child,.sitem img.emj{width:1.12em;height:1.12em;vertical-align:middle}
 image.emjs:not(.tapx){pointer-events:none}
 .bvis img.topcar{height:1.5em;width:auto;vertical-align:middle;transform:rotate(90deg)}
+
+/* v13: Zukkoning jonli reaksiyalari */
+.zk{overflow:visible}
+.zk .zk-joy,.zk .zk-sw,.zk .zk-th{transition:opacity .2s}
+.zk.happy .zk-joy,.zk.dance .zk-joy{opacity:1}
+.zk.happy .zk-b{animation:hop .55s 2}
+.zk.oops .zk-sw{opacity:1;animation:swd .9s ease-in forwards}@keyframes swd{to{transform:translateY(8px)}}
+.zk.oops .zk-b{animation:shrug .9s ease-in-out;transform-origin:60px 120px}
+.zk.oops .zk-wl{animation:shrugL .9s ease-in-out;transform-origin:28px 70px}.zk.oops .zk-wr{animation:shrugR .9s ease-in-out;transform-origin:92px 70px}
+@keyframes shrug{25%,70%{transform:rotate(-7deg) translateY(-3px)}}
+@keyframes shrugL{25%,70%{transform:rotate(-55deg)}}@keyframes shrugR{25%,70%{transform:rotate(55deg)}}
+.zk.think .zk-th{opacity:1;animation:thp 1.6s ease-in-out infinite}@keyframes thp{50%{transform:translateY(-3px)}}
+.zk.think .zk-b{animation:thk 2.4s ease-in-out infinite;transform-origin:60px 120px}@keyframes thk{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+.zk.think .zk-eye{animation:look 2.4s ease-in-out infinite}@keyframes look{0%,100%{transform:translate(0,0)}30%,70%{transform:translate(-4px,-4px)}}
+.zk.help .zk-b{animation:hop .5s 1}
+.zk.help .zk-wr{animation:point 1.4s ease-in-out;transform-origin:92px 70px}@keyframes point{20%,80%{transform:rotate(-110deg)}}
+@media (prefers-reduced-motion:reduce){.zk *{animation:none!important}}
+
+/* v13: qulaylik rejimlari */
+body.big .stage .opt{min-width:clamp(112px,17vw,188px);min-height:clamp(112px,17vw,188px)}
+body.big .stage .emo,body.big .stage .lt{font-size:clamp(64px,10vw,104px)}
+body.big .ibtn{width:58px;height:58px}body.big .bubble{font-size:1.12em}
+@media (max-width:600px){body.big .stage .opt{min-width:100px;min-height:100px}}
+body.hc{--ink:#000}
+body.hc .opt,body.hc .slot,body.hc .bin,body.hc .card,body.hc .btn{outline:3px solid #1d2246;outline-offset:-3px}
+body.hc .opt.yes{outline-color:#15803d}body.hc .opt.no{opacity:.18}
+body.hc .bubble{background:#fff;color:#000;box-shadow:0 0 0 3px #1d2246}
+body.hc .slot{background:#ffffffd9;border-color:#1d2246}body.hc .slot small,body.hc .seqtrack .slot b{color:#1d2246}
+body.hc .bignum,body.hc .lt{color:#000}
+body.hc :focus-visible{outline:4px solid #ff4f81!important;outline-offset:2px}
+body.lite *{filter:none!important;backdrop-filter:none!important}
+body.lite .cloud,body.lite .waves,body.lite .foam,body.lite .twinkle{animation:none!important}
+.setr small.offok{color:#15803d;font-weight:700}

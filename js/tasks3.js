@@ -3,6 +3,7 @@
 const EMC={};
 function emoSpr(e,px){px=Math.max(8,Math.round(px));const k=e+"|"+px;if(EMC[k])return EMC[k];const c=document.createElement("canvas");const p=Math.ceil(px*1.3);c.width=c.height=p;const x=c.getContext("2d");
  const im=typeof emCanvasImg==="function"&&emCanvasImg(e);if(im){x.drawImage(im,(p-px*1.12)/2,(p-px*1.12)/2,px*1.12,px*1.12);return EMC[k]=c}
+ if(typeof emHas==="function"&&emHas(e)){x.font=`${px}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillText(e,p/2,p/2+px*.08);return c}
  x.font=`${px}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.textAlign="center";x.textBaseline="middle";x.fillText(e,p/2,p/2+px*.08);if(typeof EMJREADY!=="undefined"&&!EMJREADY)return c;return EMC[k]=c}
 const SHIMG={};
 function shapeImg(s,fill="#fff"){const k=s+fill;if(SHIMG[k])return SHIMG[k];const im=new Image();im.src="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="${fill}" stroke="rgba(0,0,0,.25)" stroke-width="4">${SHAPES[s]}</svg>`);return SHIMG[k]=im}
@@ -15,13 +16,13 @@ const TOPSVG={
 const TOPIMG={};
 const topUrl=k=>"data:image/svg+xml,"+encodeURIComponent(TOPSVG[k]);
 function topImg(k){if(TOPIMG[k])return TOPIMG[k];const im=new Image();im.src=topUrl(k);return TOPIMG[k]=im}
-let ZKF=null;function zkFlyImg(){if(ZKF)return ZKF;let m=mascot("").replace('<svg class="zk "','<svg xmlns="http://www.w3.org/2000/svg"').replace(/<ellipse cx="60" cy="130"[^>]*>/,"").replace(/<path class="zk-w[lr]"[^>]*>/g,"").replace(/<g class="zk-lid">.*?<\/g>/s,"");ZKF=new Image();ZKF.src="data:image/svg+xml,"+encodeURIComponent(m);return ZKF}
+let ZKF=null;function zkFlyImg(){if(ZKF)return ZKF;let m=mascot("").replace('<svg class="zk "','<svg xmlns="http://www.w3.org/2000/svg"').replace(/<ellipse cx="60" cy="130"[^>]*>/,"").replace(/<path class="zk-w[lr]"[^>]*>/g,"").replace(/<g class="zk-lid">.*?<\/g>/s,"").replace(/<g class="zk-(joy|th)"[\s\S]*?<\/g>\n?/g,"").replace(/<path class="zk-sw"[^>]*>/,"");ZKF=new Image();ZKF.src="data:image/svg+xml,"+encodeURIComponent(m);return ZKF}
 const catE=c=>LEX.filter(w=>w[2]===c).map(w=>w[1]);
 function aRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 
 function arcade(ctx,o){
  const wrap=h(`<div class="arc"><canvas></canvas></div>`);ctx.stage.appendChild(wrap);ctx.stage.classList.add("arcstage");
- const cv=wrap.firstChild,g=cv.getContext("2d"),DPR=Math.min(2,window.devicePixelRatio||1);
+ const cv=wrap.firstChild,g=cv.getContext("2d"),DPR=Math.min(typeof isLite==="function"&&isLite()?1.25:2,window.devicePixelRatio||1);
  const seen=ctx.k.seen||(ctx.k.seen={});const G={first:!seen[o.sid],W:0,H:0,g,t:0,el:0,dur:o.dur,score:0,good:0,bad:0,miss:0,lives:o.lives||0,maxL:o.lives||0,combo:0,best:0,parts:[],texts:[],shk:0,state:"wait",d:ctx.d,flash:0};
  const fit=()=>{const r=wrap.getBoundingClientRect();if(r.width<10)return;G.W=r.width;G.H=r.height;cv.width=Math.round(r.width*DPR);cv.height=Math.round(r.height*DPR);o.resize&&o.resize(G)};
  G.spr=(e,x,y,s,rot=0,a=1,sx=1,sy=1)=>{const c=emoSpr(e,s*DPR);const w=c.width/DPR;g.save();g.globalAlpha=a;g.translate(x,y);if(rot)g.rotate(rot);if(sx!==1||sy!==1)g.scale(sx,sy);g.drawImage(c,-w/2,-w/2,w,w);g.restore()};
