@@ -1,7 +1,7 @@
 /* Bilimdon Bolajon — oflayn ishlash uchun service worker.
    Birinchi ochilishda barcha fayllar (o'yinlar, rasmlar, 4 tildagi ovozlar) qurilmaga yuklanadi —
    keyin ilova internetsiz to'liq ishlaydi. Yangi versiya chiqsa, CACHE nomi o'zgaradi va fayllar yangilanadi. */
-const CACHE="bilimdon-v22";
+const CACHE="bilimdon-v23";
 const ASSETS=["./","./index.html","./css/app.css","./manifest.webmanifest",
  "./js/voice-data.js","./js/i18n.js","./js/i18n-content.js","./js/data.js","./js/core.js","./js/emoji.js","./js/coach.js","./js/access.js","./js/fun.js","./js/fun2.js","./js/tasks.js","./js/tasks2.js","./js/tasks3.js","./js/tasks4.js","./js/tasks5.js","./js/ui.js","./js/adult.js",
  "./emoji/emoji.json","./audio/uz.json",

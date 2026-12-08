@@ -128,7 +128,20 @@ const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="M
 /* iOS: WebAudio "ovozsiz" tugmasida jim qoladi, <audio> esa yo'q — diktor ovozi iOS'da <audio> orqali */
 function unlockAudio(){try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){}
  try{const c=actx();if(c.state!=="running")c.resume().catch(()=>{});const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}
+ silentLoop(true);
  if(!UNLOCKED){UNLOCKED=true;try{if(!AEL.src||AEL.paused){AEL.src=SIL;const p=AEL.play();if(p&&p.catch)p.catch(()=>{UNLOCKED=false})}}catch(e){UNLOCKED=false}}}
+/* Eski iOS (16 va undan oldingi, navigator.audioSession yo'q): "ovozsiz" tugmasi yoqilganda WebAudio jim qoladi.
+   Yechim: juda kichik jim <audio> halqasi o'ynab turadi — bu iOS audio sessiyasini "playback"ga o'tkazadi
+   va tovush effektlari ham eshitiladi (keng qo'llanadigan "unmute" usuli). Sahifa yashirilganda to'xtaydi. */
+const IOSLEG=IOS&&!navigator.audioSession;let SLOOP=null;
+function silWav(){const sr=8000,n=sr/2,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,"RIFF");v.setUint32(4,36+n,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,"data");v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);
+ return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
+function silentLoop(on){if(!IOSLEG)return;try{if(on&&!(DB.set&&DB.set.snd))on=false;
+ if(!SLOOP){if(!on)return;SLOOP=new Audio();SLOOP.loop=true;SLOOP.preload="auto";SLOOP.setAttribute("playsinline","");SLOOP.setAttribute("x-webkit-airplay","deny");SLOOP.disableRemotePlayback=true;SLOOP.src=silWav()}
+ if(on){if(SLOOP.paused){const p=SLOOP.play();if(p&&p.catch)p.catch(()=>{})}}else if(!SLOOP.paused)SLOOP.pause()}catch(e){}}
+document.addEventListener("visibilitychange",()=>silentLoop(!document.hidden));
+AEL.addEventListener("ended",()=>silentLoop(!document.hidden));
 ["pointerdown","touchstart","touchend","click","keydown"].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC&&AC.state!=="running")AC.resume().catch(()=>{})});
 /* WebAudio ishlamasa — oddiy <audio> orqali ijro */
